@@ -1,0 +1,25 @@
+{
+  "experiment": "mafc",
+  "table": 5,
+  "protocol": "Mask30",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "horizons_min": [
+    30,
+    60
+  ],
+  "parent": "MTAGF-Net",
+  "replace": [],
+  "exclude": [
+    "mafc"
+  ],
+  "reuse": [
+    "personal",
+    "extension",
+    "cp_gep",
+    "pctm"
+  ]
+}

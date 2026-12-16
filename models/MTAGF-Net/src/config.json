@@ -1,0 +1,19 @@
+{
+  "experiment": "MTAGF-Net",
+  "table": 3,
+  "protocol": "Mask30",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "horizons_min": [
+    30,
+    60
+  ],
+  "trajectory_weight": 0.35,
+  "personal_only": [
+    "personal",
+    "extension"
+  ]
+}

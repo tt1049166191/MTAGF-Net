@@ -1,0 +1,27 @@
+{
+  "experiment": "shifted",
+  "table": 6,
+  "protocol": "Mask30",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "horizons_min": [
+    30,
+    60
+  ],
+  "parent": "MTAGF-Net",
+  "replace": [],
+  "exclude": [],
+  "reuse": [
+    "personal",
+    "extension",
+    "cp_gep",
+    "mafc",
+    "pctm"
+  ],
+  "replicates": 200,
+  "minimum_shift": 400,
+  "seed_formula": "20261213 + 100 * patient + horizon_min"
+}

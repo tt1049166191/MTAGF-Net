@@ -1,0 +1,62 @@
+{
+  "experiment": "fixed_path",
+  "table": 6,
+  "protocol": "Mask30",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "horizons_min": [
+    30,
+    60
+  ],
+  "parent": "MTAGF-Net",
+  "replace": [],
+  "exclude": [],
+  "reuse": [
+    "personal",
+    "extension",
+    "cp_gep",
+    "mafc",
+    "pctm"
+  ],
+  "fixed_weights": [
+    {
+      "seed": 42,
+      "weights": [
+        0.42065081000328064,
+        0.23808540403842926,
+        0.3412638008594513
+      ],
+      "horizons_min": [
+        30,
+        60
+      ]
+    },
+    {
+      "seed": 43,
+      "weights": [
+        0.21345429122447968,
+        0.3207586705684662,
+        0.46578705310821533
+      ],
+      "horizons_min": [
+        30,
+        60
+      ]
+    },
+    {
+      "seed": 44,
+      "weights": [
+        0.3437361419200897,
+        0.2766375243663788,
+        0.3796263039112091
+      ],
+      "horizons_min": [
+        30,
+        60
+      ]
+    }
+  ]
+}

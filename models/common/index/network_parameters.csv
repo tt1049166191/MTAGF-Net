@@ -1,0 +1,16 @@
+model,horizon_min,network_parameters
+MTAGF-Net,60,415394
+MTAGF-Net (personal only),60,205856
+LSTM,60,98049
+DRNN,60,5761
+TCN,60,90497
+RBF-SVR,60,
+ACDL,60,353131
+Patch Transformer,60,33569
+Persistence,60,
+DRTF,60,20698020
+ModernTCN,60,199606
+IMTS-Mixer,60,204223
+t-PatchGNN,60,200258
+DuETT,60,199407
+MTM,60,192081

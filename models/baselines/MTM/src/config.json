@@ -1,0 +1,15 @@
+{
+  "experiment": "MTM",
+  "table": 3,
+  "protocol": "Mask30",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "horizons_min": [
+    30,
+    60
+  ],
+  "fitting": "per_seed"
+}

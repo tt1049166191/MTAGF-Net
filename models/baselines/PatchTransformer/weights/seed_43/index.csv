@@ -1,0 +1,25 @@
+module,source,path
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_540.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_544.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_552.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_559.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_563.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_567.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_570.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_575.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_584.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_588.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_591.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/30min/patient_596.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_540.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_544.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_552.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_559.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_563.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_567.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_570.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_575.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_584.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_588.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_591.pt
+,Patch Transformer,models/baselines/PatchTransformer/weights/seed_43/60min/patient_596.pt

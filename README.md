@@ -29,7 +29,7 @@ OhioT1DM 2020 provides a training file (`<participant>-ws-training.xml`) and a t
 
 - [Experiment list](models/common/index/experiments.csv) · [Paper tables and figures](models/common/index/paper_map.csv)
 - [Model comparison](models/common/index/overall_summary.csv) · [Results by seed](models/common/index/overall_by_seed.csv) · [Ablations](models/common/index/chapter_results.csv) · [Trajectory weight sweep](models/common/index/trajectory_weights.csv)
-- [Checkpoint inventory](models/common/index/weights.csv) · [Archive checksums](models/common/index/SHA256SUMS.txt)
+- [Checkpoint inventory](models/common/index/weights.csv) · [File checksums](models/common/index/SHA256SUMS.txt)
 
 <details>
 <summary>Results by paper table</summary>
@@ -48,24 +48,36 @@ Each participant contributes equally to each run. We report the mean and sample 
 </details>
 
 <details>
-<summary>Checkpoint archives and local verification</summary>
+<summary>Checkpoint directories and verification</summary>
 
-The inventory lists 1,560 neural checkpoints across nine separate archives. Each model’s `weights/` directory lists the files needed for each seed. Shared components point to the full model. A blank participant or horizon means the component is shared across that dimension.
+The repository contains 1,560 PyTorch checkpoints (6.68 GB). Each model stores its `.pt` files under `weights/seed_42/`, `weights/seed_43/` and `weights/seed_44/`. Each seed’s `index.csv` lists paths relative to the repository root, including any components shared with the full model. In the inventory, a blank participant or horizon means the component is shared across that dimension.
 
-| Group | Checkpoints | Archive |
+| Group | Checkpoints | Location |
 |---|---:|---|
-| MTAGF-Net | 189 | `MTAGF-Net_weights.zip` |
-| Ablations | 579 | `Ablation_weights.zip` |
-| Other neural baselines | 720 | `Baseline_weights.zip` |
-| DRTF | 72 | `DRTF_seed{42,43,44}_{30,60}min.zip` (six files) |
+| MTAGF-Net | 189 | [Main model weights](models/MTAGF-Net/weights/) |
+| Ablations | 579 | [Variant directories](models/ablations/) |
+| Other neural baselines | 720 | [Baseline directories](models/baselines/) |
+| DRTF | 72 | [Seed 42](models/baselines/DRTF/weights/seed_42/) · [Seed 43](models/baselines/DRTF/weights/seed_43/) · [Seed 44](models/baselines/DRTF/weights/seed_44/) |
+
+DRTF accounts for 5.96 GB. Each seed has a `30min/` and a `60min/` directory with 12 patient-specific checkpoints each. For example, `models/baselines/DRTF/weights/seed_42/30min/patient_540.pt` is ready to load directly.
+
+To download only MTAGF-Net and the shared code and indexes, use a sparse checkout.
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/tt1049166191/MTAGF-Net.git
+cd MTAGF-Net
+git sparse-checkout set models/MTAGF-Net models/common
+```
+
+To add just the DRTF weights for seed 42 at 30 minutes, run `git sparse-checkout add models/baselines/DRTF/weights/seed_42/30min`. Run `git sparse-checkout disable` to download the remaining files.
 
 RBF-SVR support vectors contain training features. Fit RBF-SVR locally once per participant and horizon, and rebuild the MAFC residual memory from authorized training records. Persistence requires no weights.
 
-If you have all nine archives, put them in `../release_assets` and run these commands from the repository root after installing the dependencies.
+With a full checkout, verify file sizes and SHA-256 hashes from the repository root. After installing the dependencies below, use the second command to load every checkpoint on the CPU and test it on synthetic inputs.
 
 ```bash
-python models/common/verify_archives.py ../release_assets
-python models/common/check_models.py --archives ../release_assets
+python models/common/verify_weights.py
+python models/common/check_models.py --weights
 ```
 
 </details>
@@ -74,7 +86,7 @@ python models/common/check_models.py --archives ../release_assets
 
 With Python 3.10, run `python models/common/check_results.py` to recompute the summaries for Tables 3, 5 and 6 using only the standard library.
 
-We used Python 3.10.19 and PyTorch 2.10.0 with CUDA 13.0. To install the reference dependencies and test the models with synthetic inputs, run
+We used Python 3.10.19 and PyTorch 2.10.0 with CUDA 13.0. The following commands install the dependencies and test the model architectures with synthetic inputs.
 
 ```bash
 python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu130
@@ -82,7 +94,7 @@ python -m pip install -r requirements.txt
 python models/common/check_models.py
 ```
 
-Both checks run on the CPU without OhioT1DM or pretrained weights. The full training pipeline from raw XML is not included.
+Both checks run on the CPU without OhioT1DM or pretrained weights. The architecture tests require the baseline source files. The full training pipeline from raw XML is not included.
 
 ## Citation and contact
 

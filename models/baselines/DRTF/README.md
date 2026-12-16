@@ -13,8 +13,10 @@
 
 ## 权重清单
 
-每份清单列出本实验所需模块及其相对路径。共用的模块沿用同一种子的主模型文件。
+每个时距目录含 12 份可直接加载的 `.pt` 文件，每位参与者一份。按种子和预测时距选择目录即可。全部 72 份权重共约 5.96 GB。
 
-- [seed_42](weights/seed_42/index.csv) · 24 个文件
-- [seed_43](weights/seed_43/index.csv) · 24 个文件
-- [seed_44](weights/seed_44/index.csv) · 24 个文件
+| 种子 | 30 分钟 | 60 分钟 | 文件索引 |
+|---|---|---|---|
+| 42 | [30min](weights/seed_42/30min/) | [60min](weights/seed_42/60min/) | [index.csv](weights/seed_42/index.csv) |
+| 43 | [30min](weights/seed_43/30min/) | [60min](weights/seed_43/60min/) | [index.csv](weights/seed_43/index.csv) |
+| 44 | [30min](weights/seed_44/30min/) | [60min](weights/seed_44/60min/) | [index.csv](weights/seed_44/index.csv) |

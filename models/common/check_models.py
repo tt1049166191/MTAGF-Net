@@ -1,16 +1,15 @@
-"""Run synthetic CPU checks. Optionally load every neural checkpoint from the nine ZIPs."""
+"""Run synthetic CPU checks. Optionally load every neural checkpoint from the repository."""
 import argparse
 import csv
 from functools import lru_cache
-import hashlib
 from importlib.util import module_from_spec, spec_from_file_location
-import io
 from pathlib import Path
 import sys
-from zipfile import ZipFile
 
 import numpy as np
 import torch
+
+from verify_weights import check_file, read_inventory
 
 MODELS = Path(__file__).resolve().parents[1]
 INDEX = MODELS / "common" / "index"
@@ -119,43 +118,33 @@ def check_parameters(entries):
           f"MTAGF-Net at 60 min: {totals['MTAGF-Net']:,} parameters.")
 
 
-def check_archives(directory, entries):
-    for archive in sorted({r["archive"] for r in entries}):
-        rows = [r for r in entries if r["archive"] == archive]
-        previous = None
-        with ZipFile(directory / archive) as z:
-            if sorted(z.namelist()) != sorted(r["path"] for r in rows):
-                raise ValueError(f"Unexpected contents of {archive}")
-            for row in sorted(rows, key=key):
-                path = row["path"]
-                if z.getinfo(path).file_size != int(row["bytes"]):
-                    raise ValueError(f"File size mismatch for {path}")
-                raw = z.read(path)
-                if hashlib.sha256(raw).hexdigest() != row["sha256"]:
-                    raise ValueError(f"Checksum failed for {path}")
-                checkpoint = torch.load(io.BytesIO(raw), map_location="cpu", weights_only=True)
-                state = next(checkpoint[k] for k in ("model_state", "state", "weights") if k in checkpoint)
-                if previous != key(row):
-                    previous = key(row)
-                    model, inputs, shape = build(*previous)
-                model.load_state_dict(state, strict=True)
-                check_forward(model, inputs, shape)
-                del state, checkpoint, raw
-        print(f"{archive}: {len(rows)} checkpoints loaded and tested.", flush=True)
+def check_weights(entries):
+    previous = None
+    for row in sorted(entries, key=key):
+        path = check_file(row)
+        checkpoint = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
+        state = next(checkpoint[k] for k in ("model_state", "state", "weights") if k in checkpoint)
+        if previous != key(row):
+            previous = key(row)
+            model, inputs, shape = build(*previous)
+        model.load_state_dict(state, strict=True)
+        check_forward(model, inputs, shape)
+        del state, checkpoint
+    print(f"Loaded and tested {len(entries):,} checkpoints from the model directories.")
 
 
 @torch.no_grad()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archives", type=Path, help="Directory containing all nine checkpoint ZIPs")
+    parser.add_argument("--weights", action="store_true", help="Load and test all indexed .pt files")
     args = parser.parse_args()
     torch.manual_seed(42)
     torch.set_num_threads(1)
-    entries = read("weights.csv")
+    entries = read_inventory()
     check_non_neural()
     check_parameters(entries)
-    if args.archives:
-        check_archives(args.archives, entries)
+    if args.weights:
+        check_weights(entries)
 
 
 if __name__ == "__main__":

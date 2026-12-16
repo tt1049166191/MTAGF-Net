@@ -15,6 +15,6 @@
 
 每份清单列出本实验所需模块及其相对路径。共用的模块沿用同一种子的主模型文件。
 
-- [seed_42](weights/seed_42/index.csv) · 85 个文件
-- [seed_43](weights/seed_43/index.csv) · 85 个文件
-- [seed_44](weights/seed_44/index.csv) · 85 个文件
+- [seed_42](weights/seed_42/) · [index.csv](weights/seed_42/index.csv) · 85 个文件
+- [seed_43](weights/seed_43/) · [index.csv](weights/seed_43/index.csv) · 85 个文件
+- [seed_44](weights/seed_44/) · [index.csv](weights/seed_44/index.csv) · 85 个文件

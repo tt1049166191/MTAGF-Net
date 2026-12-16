@@ -2,7 +2,7 @@
 
 [表 3 对比结果](../common/index/experiments.csv)
 
-| 模型 | 候选打包文件数 |
+| 模型 | 权重文件数 |
 |---|---:|
 | [ACDL](ACDL/README.md) | 72 |
 | [DRTF](DRTF/README.md) | 72 |

@@ -55,7 +55,7 @@ RBF-SVR requires local fitting because support vectors contain training features
 To fetch only the main model and the indexes, run
 
 ```bash
-git clone --branch revision-v79 --depth 1 --filter=blob:none --sparse https://github.com/tt1049166191/MTAGF-Net.git
+git clone --depth 1 --filter=blob:none --sparse https://github.com/tt1049166191/MTAGF-Net.git
 cd MTAGF-Net
 git sparse-checkout set models/MTAGF-Net models/common
 ```

@@ -16,6 +16,8 @@ MTAGF-Net-P (P for Personal) is the patient-specific encoder plus the two-stage 
 
 At each horizon, the point estimates use shares 0.40 and 0.60. ITP then receives a share of 0.217873 at 30 minutes or 0.310105 at 60 minutes. PCTP receives 0.40 of the final prediction. The [configuration](src/config.json) gives all four coefficients at full precision. The active counts are 304,079 and 311,637 parameters, respectively.
 
+The fusion weights were calibrated during development and retained in the final model. See the [calibration procedure](../ablations/fusion/README.md#how-the-weights-were-obtained) and [coefficient replay script](../ablations/fusion/replay_calibration.py) for the final-architecture sensitivity check.
+
 ## Reproduce from XML
 
 Install dependencies as described in the [root README](../../README.md). Run the following commands in `models/MTAGF-Net`. Replace the example directories with locations outside this checkout. Each of the 12 participants must have exactly one official training XML. For evaluation, also provide one official testing XML per participant. Apply for access separately. Keep inputs, caches and local fits private.

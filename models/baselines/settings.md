@@ -1,10 +1,10 @@
-# Adapted baselines in Table 3 / 表 3 中的适配基线
+# Adapted baselines in Table 4 / 表 4 中的适配基线
 
 ## Design / 设计
 
-The five models below have approximately 200,000 trainable parameters each. Table 3 counts the networks used for 60-min predictions. Model names refer to local adaptations of the published architectures. We used one configuration per model and a common training schedule without model-specific searches. MTM and DuETT used supervised regression heads without pretraining.
+The five models below have approximately 200,000 trainable parameters each. Table 4 counts the networks used for 60-min predictions. Model names refer to local adaptations of the published architectures. We used one configuration per model and a common training schedule without model-specific searches. MTM and DuETT used supervised regression heads without pretraining.
 
-下表五种基线的可训练参数量各约 20 万。表 3 按 60 分钟预测所用的网络统计参数量。五个模型均根据相应论文架构在本地实现，每个模型采用一种配置和统一训练策略，未分别搜索超参数。MTM 和 DuETT 改用监督回归头，未做预训练。
+下表五种基线的可训练参数量各约 20 万。表 4 按 60 分钟预测所用的网络统计参数量。五个模型均根据相应论文架构在本地实现，每个模型采用一种配置和统一训练策略，未分别搜索超参数。MTM 和 DuETT 改用监督回归头，未做预训练。
 
 | Model / 模型 | Parameters / 可训练参数 | Configuration / 配置 |
 |---|---:|---|

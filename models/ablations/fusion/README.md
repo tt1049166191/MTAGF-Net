@@ -1,4 +1,4 @@
-# Figure 10 and Table 12 · Fusion weights
+# Figure 9 and Table 14 · Fusion weights
 
 Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 

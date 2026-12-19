@@ -1,16 +1,20 @@
 section,subject,path
-2-3,Model and fusion settings,models/MTAGF-Net/src/config.json
-3,Neural model sizes,models/common/index/network_parameters.csv
-3,Per-seed results,models/common/index/overall_by_seed.csv
-4,Clarke zones,models/common/index/clarke_zones.csv
-5,Event detection and warning,models/common/index/warning_summary.csv
+Sections 2 and 3,Model and fusion settings,models/MTAGF-Net/src/config.json
+1,Historical features,models/MTAGF-Net/src/history.py
+2,Mask30 splits,models/common/index/mask30_splits.csv
+3,Training settings by component and seed,models/common/index/training_schedule.csv
+4,Neural model sizes,models/common/index/network_parameters.csv
+4,Per-seed results,models/common/index/overall_by_seed.csv
+5,Clarke zones,models/common/index/clarke_zones.csv
+6,Event detection and warning,models/common/index/warning_summary.csv
 4.3,Input channels,models/ablations/inputs
-6,Component combinations,models/ablations/components
-7,Personal encoder,models/ablations/encoder
-8,Two-stage head,models/ablations/head
-9,Cross-patient network,models/ablations/cpfn
-10,ITP,models/ablations/itp
-11,PCTP,models/ablations/pctp
-12 and Fig. 10,Fusion sensitivity,models/ablations/fusion/weight_sweep.csv
-13,Training population,models/ablations/transfer
-14,Clinical outcomes,models/common/index/clinical_summary.csv
+7,Component combinations,models/ablations/components
+8,Personal encoder,models/ablations/encoder
+9,Six personal directions and individual deletions,models/common/index/table9_directions.csv
+10,Two-stage head,models/ablations/head
+11,Cross-patient network,models/ablations/cpfn
+12,ITP,models/ablations/itp
+13,PCTP,models/ablations/pctp
+14 and Fig. 9,Fusion sensitivity,models/ablations/fusion/weight_sweep.csv
+15,Training population,models/ablations/transfer
+16,Clinical outcomes,models/common/index/clinical_summary.csv

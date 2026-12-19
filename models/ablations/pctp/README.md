@@ -1,4 +1,4 @@
-# Table 11 · Patient-conditioned trajectory
+# Table 13 · Patient-conditioned trajectory
 
 Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 

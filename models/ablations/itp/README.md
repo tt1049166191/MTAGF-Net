@@ -1,4 +1,4 @@
-# Table 10 · Individual trajectory
+# Table 12 · Individual trajectory
 
 Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 

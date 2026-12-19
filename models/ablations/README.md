@@ -1,20 +1,23 @@
 # MTAGF-Net ablations
 
+The table below groups the reported experiments with additional controls. The [experiment index](../common/index/experiments.csv) distinguishes these controls from the rows reported in the paper.
+
 Each [variant](variants.csv) has a configuration in `src/config.json` and a separate weights index for seeds 42, 43 and 44. An index lists the complete set of required files, including unchanged branches borrowed from [MTAGF-Net](../MTAGF-Net/) or a related variant. Paths are relative to the repository root. A count of zero new files means that existing weights are sufficient.
 
 | Paper location | Configurations | Additional files |
 |---|---:|---:|
-| [Table 6 · Branch combinations](components/) | 15 | 0 |
-| [Table 7 · Personal encoder and residual paths](encoder/) | 25 | 1,440 |
-| [Table 8 · Two-stage personal head](head/) | 5 | 216 |
-| [Table 9 · CPFN interaction, readout and directional masks](cpfn/) | 30 | 132 |
-| [Table 10 · Individual trajectory](itp/) | 8 | 255 |
-| [Table 11 · Patient-conditioned trajectory](pctp/) | 13 | 36 |
-| [Figure 10 and Table 12 · Fusion weights](fusion/) | 5 | 0 |
-| [Table 13 · Training population](transfer/) | 6 | 324 |
+| [Table 7 · Branch combinations](components/) | 15 | 0 |
+| [Table 8 · Personal encoder and residual paths](encoder/) | 25 | 1,440 |
+| [Table 9 · Six personal directions and individual deletions](directions/) | 4 new, 3 reused | 288 |
+| [Table 10 · Two-stage personal head](head/) | 5 | 216 |
+| [Table 11 · CPFN interaction, readout and directional masks](cpfn/) | 30 | 132 |
+| [Table 12 · Individual trajectory](itp/) | 8 | 255 |
+| [Table 13 · Patient-conditioned trajectory](pctp/) | 13 | 36 |
+| [Figure 9 and Table 14 · Fusion weights](fusion/) | 5 | 0 |
+| [Table 15 · Training population](transfer/) | 6 | 324 |
 | [Section 4.3 · Input channels](inputs/) | 3 | 351 |
 
-The 14 proper branch subsets plus the main model give all 15 combinations in Table 6. The components folder also contains the joint endpoint-supervision control. `Only_L` is MTAGF-Net-P. `Only_LM` adds ITP. They share the same personal branch. Codes L, C, M and P in experiment IDs denote the personal point predictor, CPFN, ITP and PCTP respectively.
+The 14 proper branch subsets plus the main model give all 15 combinations in Table 7. The components folder also contains the joint endpoint-supervision control. `Only_L` is MTAGF-Net-P. `Only_LM` adds ITP. They share the same personal branch. Codes L, C, M and P in experiment IDs denote the personal point predictor, CPFN, ITP and PCTP respectively.
 
 Use the [forecast example](../MTAGF-Net/README.md) with the variant ID as `name`, for example `Forecast("540", 60, 42, name="CP_drop_I_G")`. Use a full checkout or include all referenced directories. The four extension-only variants apply at 60 minutes. Files named `exclude_540.pt` are trained without participant 540. The personal predictors still use the participant’s own records.
 
@@ -25,4 +28,4 @@ Use the [forecast example](../MTAGF-Net/README.md) with the variant ID as `name`
 
 [Results by seed](../common/index/ablation_by_seed.csv) · [Parameters and paired intervals](../common/index/chapter_results.csv) · [Clinical outcomes](../common/index/clinical_summary.csv) · [Clinical comparisons](../common/index/clinical_paired.csv) · [Directional effects](../common/index/directional_effects.csv)
 
-The original multiple-comparison adjustment includes 341 contrasts per outcome. This repository indexes the configurations selected for the paper and related controls. The original adjustment has been retained.
+The original multiple-comparison adjustment includes 341 contrasts per outcome. This repository indexes the configurations selected for the paper and related controls. The original adjustment has been retained. The [Table 9 comparison](../common/index/table9_directions.csv) is descriptive and is indexed separately.

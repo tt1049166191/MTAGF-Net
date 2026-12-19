@@ -1,4 +1,4 @@
-# Table 8 · Two-stage personal head
+# Table 10 · Two-stage personal head
 
 Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 

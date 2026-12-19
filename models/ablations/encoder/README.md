@@ -1,12 +1,14 @@
-# Table 7 · Personal encoder and residual paths
+# Table 8 · Personal encoder and residual paths
+
+The four `L_drop_*` controls start with four personal links and retain three. For the six-link reference and six individual deletions in Table 9 see [directions](../directions/).
 
 Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 
 | ID | Change | Files per seed | New files across seeds |
 |---|---|---:|---:|
-| [L_none](L_none/) | MSC-ModernTCN + 0 | 39 | 72 |
-| [L_lstm4](L_lstm4/) | LSTM + 4 | 39 | 72 |
-| [L_lstm0](L_lstm0/) | LSTM + 0 | 39 | 72 |
+| [L_none](L_none/) | MSC-ModernTCN without personal links | 39 | 72 |
+| [L_lstm4](L_lstm4/) | LSTM with four personal links | 39 | 72 |
+| [L_lstm0](L_lstm0/) | LSTM without personal links | 39 | 72 |
 | [L_lag](L_lag/) | Longest windows | 39 | 72 |
 | [L_clock](L_clock/) | No clock | 39 | 72 |
 | [L_restore_I_G](L_restore_I_G/) | Add I->G | 39 | 72 |

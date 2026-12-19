@@ -1,4 +1,4 @@
-# Table 13 · Training population
+# Table 15 · Training population
 
 Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 

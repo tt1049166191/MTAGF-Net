@@ -1,4 +1,4 @@
-# Table 9 · CPFN interaction, readout and directional masks
+# Table 11 · CPFN interaction, readout and directional masks
 
 Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 

@@ -58,7 +58,7 @@ def recent(g, i, m):
 
 class Forecast(nn.Module):
     """A trained forecast for one participant, horizon and seed. Inputs are batched."""
-    def __init__(self, patient, horizon, seed=42, name="MTAGF-Net"):
+    def __init__(self, patient, horizon, seed=42, name="MTAGF-Net", fitted=None):
         super().__init__()
         folder = folder_for(name)
         cfg = json.loads((folder / "src/config.json").read_text(encoding="utf8"))
@@ -73,6 +73,8 @@ class Forecast(nn.Module):
             raise ValueError("Unknown participant")
         with (folder / "weights" / f"seed_{seed}" / "index.csv").open(encoding="utf8", newline="") as f:
             index = list(csv.DictReader(f))
+        if fitted is not None and name not in ("MTAGF-Net", "MTAGF-Net-P"):
+            raise ValueError("Local training supports the final model and its personal branch")
         self.parts = nn.ModuleDict()
         for part, w in zip(["personal", "extension", "CPFN", "ITP", "PCTP"],
                            [self.coefficients[0], *self.coefficients]):
@@ -85,6 +87,8 @@ class Forecast(nn.Module):
             path = (ROOT / matches[0]["path"]).resolve()
             if not path.is_relative_to(MODELS):
                 raise ValueError("Unexpected checkpoint path")
+            if fitted is not None:
+                path = Path(fitted) / path.relative_to(MAIN / "weights")
             payload = load_checkpoint(path)
             model = build(part, cfg)
             model.load_state_dict(payload["weights"], strict=True)

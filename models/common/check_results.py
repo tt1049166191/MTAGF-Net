@@ -19,7 +19,35 @@ def equal(v, expected):
         raise ValueError(f"{v} differs from {expected}")
 
 
+def check_directions():
+    ids = {"none": "L_restore_both", "I_G": "L_restore_M_G", "M_G": "L_restore_I_G"}
+    for edge in ["G_I", "G_M", "I_M", "M_I"]:
+        ids[edge] = "L_six_minus_" + edge
+    scores = read(INDEX / "table9_directions.csv")
+    refs = {(r["experiment"], r["horizon_min"], r["seed"]): r
+            for r in read(INDEX / "experiments.csv") if r["table_or_section"] == "9"}
+    expected = {(name, h, s) for name in ids.values() for h in ("30", "60") for s in ("42", "43", "44")}
+    assert set(refs) == expected and len(scores) == 42
+    counts = {"30": "30824", "60": "30341"}
+    for r in scores:
+        h = r["horizon_min"]
+        key = (r["experiment"], h, r["seed"])
+        expected.remove(key)
+        assert r["experiment"] == ids[r["omitted"]]
+        assert r["N60"] == "311638" and r["test_windows"] == counts[h]
+        equal(r["rmse_mg_dl"], refs[key]["rmse_mg_dl"])
+        folder = ROOT / refs[key]["directory"]
+        cfg = json.loads((folder / "src/config.json").read_text(encoding="utf8"))
+        assert cfg["id"] == r["experiment"]
+        assert cfg["branches"][1:] == ["CP_single", "M2", "P_mid50"]
+    assert not expected and len(read(INDEX / "training_schedule.csv")) == 117
+    for row in read(INDEX / "paper_map.csv"):
+        assert (ROOT / row["path"]).exists(), row
+    print("Verified Table 9 directions, all 42 scores and manuscript index paths.")
+
+
 def main():
+    check_directions()
     for data, summary, fields, columns in [
         ("overall_by_seed", "overall_summary", ("model","horizon_min"), ("rmse","mae","mard_pct")),
         ("ablation_by_seed", "chapter_results", ("arm","horizon"), ("rmse","mae"))]:

@@ -1,4 +1,4 @@
-# Table 6 · Branch combinations
+# Table 7 · Branch combinations
 
 Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 

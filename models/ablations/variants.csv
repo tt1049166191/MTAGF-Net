@@ -13,9 +13,9 @@ components,No_P,MTAGF-Net-P + CPFN + ITP,38,0,models/ablations/components/No_P
 components,No_M,MTAGF-Net-P + CPFN + PCTP,27,0,models/ablations/components/No_M
 components,No_CP,MTAGF-Net-P + ITP + PCTP,37,0,models/ablations/components/No_CP
 components,No_L,CPFN + ITP + PCTP,15,0,models/ablations/components/No_L
-encoder,L_none,MSC-ModernTCN + 0,39,72,models/ablations/encoder/L_none
-encoder,L_lstm4,LSTM + 4,39,72,models/ablations/encoder/L_lstm4
-encoder,L_lstm0,LSTM + 0,39,72,models/ablations/encoder/L_lstm0
+encoder,L_none,MSC-ModernTCN without personal links,39,72,models/ablations/encoder/L_none
+encoder,L_lstm4,LSTM with four personal links,39,72,models/ablations/encoder/L_lstm4
+encoder,L_lstm0,LSTM without personal links,39,72,models/ablations/encoder/L_lstm0
 encoder,L_lag,Longest windows,39,72,models/ablations/encoder/L_lag
 encoder,L_clock,No clock,39,72,models/ablations/encoder/L_clock
 encoder,L_restore_I_G,Add I->G,39,72,models/ablations/encoder/L_restore_I_G
@@ -109,3 +109,7 @@ inputs,Inputs_G,Refit with glucose,39,117,models/ablations/inputs/Inputs_G
 inputs,Inputs_GI,Refit with glucose + insulin,39,117,models/ablations/inputs/Inputs_GI
 inputs,Inputs_GM,Refit with glucose + meals,39,117,models/ablations/inputs/Inputs_GM
 components,MP_ends,Supervise both trajectories at endpoints only,39,0,models/ablations/components/MP_ends
+directions,L_six_minus_G_I,Six personal residual paths minus G to I (refitted),39,72,models/ablations/directions/L_six_minus_G_I
+directions,L_six_minus_G_M,Six personal residual paths minus G to M (refitted),39,72,models/ablations/directions/L_six_minus_G_M
+directions,L_six_minus_I_M,Six personal residual paths minus I to M (refitted),39,72,models/ablations/directions/L_six_minus_I_M
+directions,L_six_minus_M_I,Six personal residual paths minus M to I (refitted),39,72,models/ablations/directions/L_six_minus_M_I

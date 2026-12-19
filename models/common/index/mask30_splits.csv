@@ -1,0 +1,8 @@
+file,mask,n30,n60
+train,valid,127775,125972
+train,initial,101502,100074
+train,validation,26210,25769
+train,fit,118531,116860
+train,calibration,5883,5719
+train,sensitivity,3206,3101
+test,valid,30824,30341

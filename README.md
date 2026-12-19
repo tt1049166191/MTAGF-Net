@@ -2,7 +2,7 @@
 
 The Multiscale Trajectory-Augmented Glucose Forecasting Network predicts glucose 30 and 60 minutes ahead. It combines a personal point forecast (MTAGF-Net-P), a cross-patient point forecast (CPFN) and two trajectory estimates (ITP and PCTP). All four predictors use only historical information available at the forecast origin.
 
-[Main model](models/MTAGF-Net/) · [110 ablation and control settings](models/ablations/) · [13 baselines](models/baselines/) · [Dependencies](requirements.txt)
+[Main model](models/MTAGF-Net/) · [114 ablation and control settings](models/ablations/) · [13 baselines](models/baselines/) · [Dependencies](requirements.txt)
 
 ## Model results
 
@@ -34,28 +34,28 @@ OhioT1DM 2020 provides a training file (`<participant>-ws-training.xml`) and a t
 - **History.** Use 48 five-minute bins of glucose, 288 of insulin delivery and 72 of meals. Require at least six bins with fresh glucose readings, 24 hours of event history and complete basal records.
 - **Missing values.** A gap longer than 30 minutes starts a new segment. At each bin end, use the latest available reading from that segment if it is at most 30 minutes old. Otherwise, use the training mean and mark the bin as missing. A reading is fresh if it is less than five minutes old.
 - **Targets.** Match the 30- and 60-minute targets first. Choose the nearest measurement within 2.5 minutes of each target time, favouring the earlier reading in a tie. Each reading must follow the forecast origin, stay in its segment and occur at most once per window. An origin can qualify for both horizons.
-- **Split.** We split each participant’s official training period chronologically into 80% training and 20% validation. We reserved roughly the last 15% of the internal training windows for calibration and checks, selected epoch counts on validation data and refitted on the full official training period. Testing used later records from the same participants.
+- **Split.** The first 80% of each official training period forms the initial training interval. The remaining 20% is internal validation. For the fusion study we expanded branch fitting through approximately the first 65% of validation windows, then divided the remainder chronologically between calibration and sensitivity analysis (approximately 65% and 35%). Windows crossing boundaries are excluded as appropriate. The final refit uses the full official training file. Testing uses later records from the same participants. See [window counts](models/common/index/mask30_splits.csv).
 
 </details>
 
 
 ## Checkpoints
 
-The [inventory](models/common/index/weights.csv) lists 3,663 distinct PyTorch files (7.36 GB). Checkpoints are available directly as .pt files. Each seed directory has an index with paths from the repository root. Shared files are stored once. The training seeds are 42, 43 and 44.
+The [inventory](models/common/index/weights.csv) lists 3,951 distinct PyTorch files (7.48 GB). Checkpoints are available directly as .pt files. Each seed directory has an index with paths from the repository root. Shared files are stored once. The training seeds are 42, 43 and 44.
 
 | Group | Files | Location |
 |---|---:|---|
 | MTAGF-Net including MTAGF-Net-P | 117 | [Main weights](models/MTAGF-Net/weights/) |
-| Additional ablation weights | 2,754 | [Grouped variants](models/ablations/) |
+| Additional ablation weights | 3,042 | [Grouped variants](models/ablations/) |
 | Other neural baselines | 720 | [Baseline directories](models/baselines/) |
 | DRTF | 72 | [DRTF by seed and horizon](models/baselines/DRTF/weights/) |
 
-RBF-SVR requires local fitting because support vectors contain training features. Persistence has no weights. The release provides inference code for prepared features, aggregate results and fitted neural weights. It excludes source XML, individual forecast series, and the end-to-end training pipeline. Development included inspection of test results. The estimates are retrospective and require independent validation.
+RBF-SVR requires local fitting because support vectors contain training features. Persistence has no weights. The [reproduction guide](models/MTAGF-Net/README.md#reproduce-from-xml) covers XML preprocessing, refitting the final MTAGF-Net and evaluating released weights for the main model, MTAGF-Net-P and [Table 9](models/ablations/directions/). Source XML, private feature caches and individual forecast series are excluded. Development included inspection of test results. The estimates are retrospective and require independent validation.
 
 To fetch only the main model and the indexes, run
 
 ```bash
-git clone --depth 1 --filter=blob:none --sparse https://github.com/tt1049166191/MTAGF-Net.git
+git clone --branch revision-v79 --depth 1 --filter=blob:none --sparse https://github.com/tt1049166191/MTAGF-Net.git
 cd MTAGF-Net
 git sparse-checkout set models/MTAGF-Net models/common
 ```

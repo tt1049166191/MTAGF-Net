@@ -16,6 +16,34 @@ MTAGF-Net-P (P for Personal) is the patient-specific encoder plus the two-stage 
 
 At each horizon, the point estimates use shares 0.40 and 0.60. ITP then receives a share of 0.217873 at 30 minutes or 0.310105 at 60 minutes. PCTP receives 0.40 of the final prediction. The [configuration](src/config.json) gives all four coefficients at full precision. The active counts are 304,079 and 311,637 parameters, respectively.
 
+## Reproduce from XML
+
+Install dependencies as described in the [root README](../../README.md). Run the following commands in `models/MTAGF-Net`. Replace the example directories with locations outside this checkout. Each of the 12 participants must have exactly one official training XML. For evaluation, also provide one official testing XML per participant. Apply for access separately. Keep inputs, caches and local fits private.
+
+### Evaluate the fitted models
+
+```bash
+python -m src.reproduce prepare --xml /private/ohio --cache /private/mask30 --include-test
+python -m src.reproduce evaluate --cache /private/mask30 --replay
+python -m src.reproduce evaluate --cache /private/mask30 --model MTAGF-Net-P --replay
+python -m src.reproduce evaluate --cache /private/mask30 --model table9 --replay
+```
+
+Table 9 needs the ablation directories too. Preparation checks the counts for each person and both horizons, including the [development splits](../common/index/mask30_splits.csv). Scaling parameters are estimated from training records. The testing history can include earlier training records. The evaluator prints aggregate RMSE in mg/dL, averaging patients equally within each seed, and compares it to the [reference scores](../common/index/experiments.csv). CUDA replay checks a tolerance of 0.0001 mg/dL. Omit `--replay` for CPU inference with different numerical precision.
+
+### Refit the final MTAGF-Net
+
+```bash
+python -m src.reproduce prepare --xml /private/ohio --cache /private/mask30
+python -m src.reproduce train --cache /private/mask30 --fitted /private/refit
+python -m src.reproduce prepare --xml /private/ohio --cache /private/mask30 --include-test
+python -m src.reproduce evaluate --cache /private/mask30 --fitted /private/refit --replay
+```
+
+Use an empty output directory. Training reads only the training caches. The [117-row schedule](../common/index/training_schedule.csv) fixes each initialisation seed, epoch count and cosine period for the final fits. It does not repeat development searches. The point models and PCTP require CUDA with BF16 support. ITP runs on CPU. The training implementation uses eager PyTorch. Initialisation order, CUDA kernels and hardware can affect refitted scores. Use the supplied weights for numerical verification of the published results. This training command covers the final model only.
+
+For a short pipeline check, add `--smoke --seeds 42` to the training command, with a separate empty directory. It uses a subset of the training arrays and one update per module. Evaluate that directory with `--seeds 42`. Its scores have no scientific interpretation.
+
 ## Load a forecast
 
 Run from the repository root. The example uses synthetic tensors. A batch must contain windows from one participant at one horizon.

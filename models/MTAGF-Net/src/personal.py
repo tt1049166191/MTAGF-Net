@@ -69,7 +69,7 @@ class PersonalCore(nn.Module):
         self.meal = MultiScale([24, 48, 72], variant)
         # In the reference encoder glucose is a sender only.
         incoming = "GIM" if key in {"L_identity", "L_repeat", "L_old_dynamic",
-                                    "L_drop_I_G", "L_drop_M_G"} else "IM"
+                                    "L_drop_I_G", "L_drop_M_G"} or key.startswith("L_six_minus_") else "IM"
         if key in {"L_none", "L_lstm0"}:
             incoming = ""
         self.edges = []
@@ -80,7 +80,7 @@ class PersonalCore(nn.Module):
             else:
                 setattr(self, "alpha_" + dst, nn.Parameter(alpha))
             for src in "GIM":
-                if src == dst or key == f"L_drop_{src}_{dst}":
+                if src == dst or key in (f"L_drop_{src}_{dst}", f"L_six_minus_{src}_{dst}"):
                     continue
                 self.edges.append((src, dst))
                 if key in {"L_dynamic", "L_old_dynamic"}:

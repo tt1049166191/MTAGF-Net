@@ -148,6 +148,18 @@ def main():
         if row["network_parameters"] and not row["model"].startswith("MTAGF-Net"):
             assert counts[row["model"], int(row["horizon_min"])] == int(row["network_parameters"])
     check_main(entries, args.weights)
+    seen = set()
+    for r in read("table9_directions.csv"):
+        name = r["experiment"]
+        if name in seen:
+            continue
+        seen.add(name)
+        model = Forecast("540", 60, 42, name)
+        actual = {"_".join(e) for e in model.parts["personal"].core.edges}
+        expected = {"G_I", "G_M", "I_G", "I_M", "M_G", "M_I"} - {r["omitted"]}
+        assert actual == expected, (name, actual)
+        assert sum(p.numel() for p in model.parameters()) == int(r["N60"])
+    print("Verified directed edges and parameter counts in all seven Table 9 configurations.")
     if args.weights:
         print(f"Loaded and tested all {len(entries):,} checkpoints.")
 

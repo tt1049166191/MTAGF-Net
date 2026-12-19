@@ -20,7 +20,7 @@ Use the [forecast example](../MTAGF-Net/README.md) with the variant ID as `name`
 
 - `CP_drop_I_G` deletes the insulin-to-glucose path before refitting. `CP_zero_I_G` masks it in the fitted six-direction predictor. `CP_zero_all` blocks all six messages. The receiver states remain available.
 - `CP_unit` trains with unit gates. `CP_one_all` sets the gates to one at inference. Both retain projections. `CP_none` omits the entire interaction and refits.
-- `L_zero_*` rows use the matched CPU reference `L_fp32`. The personal encoder has four identity paths and no dynamic gates.
+- `L_zero_*` rows use the matched CPU reference `L_fp32`. Load the unmasked control with `Forecast("540", 60, 42, name="L_fp32")`. Both this control and the personal masks encode batches of 256 on CPU before fusion. The personal encoder has four identity paths and no dynamic gates.
 - [Fusion sweep](fusion/weight_sweep.csv) reports differences from the reference in each period. Only fitted test weights are distributed. Validation-period checkpoints are excluded. Use `blend_weights` and the optional `coefficients` argument of the full forecast to vary weights without retraining.
 
 [Results by seed](../common/index/ablation_by_seed.csv) · [Parameters and paired intervals](../common/index/chapter_results.csv) · [Clinical outcomes](../common/index/clinical_summary.csv) · [Clinical comparisons](../common/index/clinical_paired.csv) · [Directional effects](../common/index/directional_effects.csv)

@@ -17,7 +17,7 @@ MODELS = MAIN.parent
 
 
 def folder_for(name):
-    if name in ("Full", "MTAGF-Net", "MTAGF-Net-P"):
+    if name in ("Full", "MTAGF-Net", "MTAGF-Net-P", "L_fp32"):
         return MAIN
     with (MODELS / "ablations" / "variants.csv").open(encoding="utf8", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -62,6 +62,8 @@ class Forecast(nn.Module):
         super().__init__()
         folder = folder_for(name)
         cfg = json.loads((folder / "src/config.json").read_text(encoding="utf8"))
+        if name == "L_fp32":
+            cfg["intervention"] = "L_fp32"
         if str(horizon) not in cfg["weights"] or seed not in (42, 43, 44):
             raise ValueError("Unsupported horizon or training seed")
         self.horizon = horizon
@@ -110,7 +112,7 @@ class Forecast(nn.Module):
             if "M" not in self.modalities:
                 m = m.clone()
                 m[..., 0] = 0.
-            if replay and self.parts["personal"].core.intervention:
+            if replay and self.parts["personal"].core.intervention.startswith("L_"):
                 raise ValueError("Personal inference masks use the precision-matched CPU reference")
             if replay:
                 # Match the original stage-one batch size and mixed precision on CUDA.

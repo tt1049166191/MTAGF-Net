@@ -98,6 +98,9 @@ class PersonalCore(nn.Module):
 
     def forward(self, g, i, m):
         states = dict(G=self.bg(g), I=self.ins(i), M=self.meal(m))
+        return self.decode(states)
+
+    def decode(self, states):
         out = states.copy()
         if self.key == "L_no_self":
             out.update(I=torch.zeros_like(states["I"]), M=torch.zeros_like(states["M"]))
@@ -106,9 +109,14 @@ class PersonalCore(nn.Module):
                 continue
             scale = getattr(self, "alpha_" + dst).abs()
             gate = getattr(self, f"g_{dst}{src}", None)
-            if gate is not None:
-                scale = scale * gate(states[dst], states[src])
-            out[dst] = out[dst] + scale * getattr(self, f"proj_{src}2{dst}")(states[src])
+            msg = getattr(self, f"proj_{src}2{dst}")(states[src])
+            if gate is None:
+                update = scale * msg
+            else:
+                strength = gate(states[dst], states[src])
+                # Preserve the original order of operations in mixed precision.
+                update = scale * (strength * msg) if self.key == "L_old_dynamic" else scale * strength * msg
+            out[dst] = out[dst] + update
         g, i, m = self.bn(torch.cat([out[k] for k in "GIM"], 1)).split(32, 1)
         z = self.fusion_mlp(torch.cat([self.to_token_g(g), self.to_token_i(i), self.to_token_m(m)], 1))
         return self.head(z).squeeze(-1), z
@@ -126,7 +134,18 @@ class Personal(nn.Module):
             g, i, m = g.clone(), i.clone(), m.clone()
             for stream in (g, i, m):
                 stream[..., 1:3] = 0.
-        change, z = self.core(self.g_adapter(g[:, -48:]), i, m)
+        if self.core.intervention.startswith("L_"):
+            # The matched personal masking control encodes blocks of 256 on CPU,
+            # then applies the selected mask to the concatenated states.
+            batches = []
+            for start in range(0, len(g), 256):
+                sl = slice(start, start + 256)
+                batches.append((self.core.bg(self.g_adapter(g[sl, -48:])),
+                                self.core.ins(i[sl]), self.core.meal(m[sl])))
+            states = {k: torch.cat(xs) for k, xs in zip("GIM", zip(*batches))}
+            change, z = self.core.decode(states)
+        else:
+            change, z = self.core(self.g_adapter(g[:, -48:]), i, m)
         short = last.float() + change.float()
         return short, torch.cat((z.float(), (last[:, None]-130.) / 60.,
                                  (short[:, None]-last[:, None]) / 40.), 1)

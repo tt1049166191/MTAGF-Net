@@ -14,11 +14,8 @@ from verify_weights import check_file, read_inventory
 MODELS = Path(__file__).resolve().parents[1]
 INDEX = MODELS / "common" / "index"
 sys.path.insert(0, str(MODELS / "MTAGF-Net"))
-from src.cp_gep import Evidence
-from src.extension import Extension, StateOnlyHead
-from src.mafc import Candidate
-from src.pctm import Trajectory
-from src.personal import Personal
+import json
+from src.forecast import Forecast, build as component_model, ROOT
 
 
 def read(name):
@@ -35,29 +32,15 @@ def baseline(name):
     return module
 
 
-def build(experiment, component, horizon):
+def baseline_inputs(experiment, horizon):
     batch = 2
 
     def x(*dims):
         return torch.randn(batch, *dims)
 
     last = 130. + x()
-    if component == "personal" or experiment == "Patch Transformer":
+    if experiment == "Patch Transformer":
         inputs = (x(48, 5), x(288, 3), x(72, 3), last)
-        if component:
-            return Personal("full" if experiment == "MTAGF-Net" else experiment), inputs, (batch,)
-    elif component == "extension":
-        model = StateOnlyHead("T00_wide_local") if experiment == "history" else Extension()
-        return model, (x(98), x(5, 24), last, last + x()), (batch, 6)
-    elif component == "cp_gep":
-        return Evidence(), (x(67), x(33), x(33), last), (batch,)
-    elif component.startswith("mafc/"):
-        branch = component.split("/")[1]
-        features = {"event": 145, "native": 187, "trajectory": 141}[branch]
-        return Candidate(branch), (x(features),), (batch, 12)
-    elif component == "pctm":
-        arm = "damped_state" if experiment == "one_curve" else "mixed_state"
-        return Trajectory(arm=arm), (x(21), x(16), x(76), x(28), torch.arange(batch)), (batch, 12)
     elif experiment == "ACDL":
         inputs = (x(7, 4), x(60, 2), x(48, 2), last)
     elif experiment in {"DRNN", "DRTF", "LSTM", "TCN"}:
@@ -65,20 +48,6 @@ def build(experiment, component, horizon):
     else:
         inputs = (x(48, 14), torch.full((batch,), 1. + horizon / 240.))
     return baseline(experiment).build(horizon), inputs, (batch,)
-
-
-def check_forward(model, inputs, shape):
-    model.eval()
-    if isinstance(model, Personal):
-        pred, state = model(*inputs, return_state=True)
-        if state.shape != (len(pred), 98) or not torch.isfinite(state).all():
-            raise ValueError("Invalid personal state")
-    else:
-        pred = model(*inputs)
-        if isinstance(model, Evidence):
-            pred = pred[0]
-    if tuple(pred.shape) != shape or not torch.isfinite(pred).all():
-        raise ValueError(f"Invalid {type(model).__name__} output, expected {shape}, got {pred.shape}")
 
 
 def check_non_neural():
@@ -93,58 +62,94 @@ def check_non_neural():
         raise ValueError("SVR failed")
 
 
-def key(row):
-    return row["experiment"], row["module"], int(row["horizon_min"] or 0)
-
-
-def check_parameters(entries):
-    counts = {}
-    for k in sorted({key(r) for r in entries}):
-        model, inputs, shape = build(*k)
-        check_forward(model, inputs, shape)
-        counts[k] = sum(p.numel() for p in model.parameters())
-    core = {part: n for (name, part, h), n in counts.items()
-            if name == "MTAGF-Net" and (part != "cp_gep" or h == 60)}
-    totals = {"MTAGF-Net": sum(core.values()),
-              "MTAGF-Net (personal only)": core["personal"] + core["extension"]}
-    for row in read("network_parameters.csv"):
-        name = row["model"]
-        if not row["network_parameters"]:
+def check_main(entries, verify):
+    fixtures = {}
+    tested = set()
+    for row in entries:
+        if not row["module"]:
             continue
-        actual = totals[name] if name in totals else counts[name, "", int(row["horizon_min"])]
-        if actual != int(row["network_parameters"]):
-            raise ValueError(f"{name} has {actual} parameters, expected {row['network_parameters']}")
-    print(f"Synthetic forward checks passed for {len(counts)} settings. "
-          f"MTAGF-Net at 60 min: {totals['MTAGF-Net']:,} parameters.")
-
-
-def check_weights(entries):
-    previous = None
-    for row in sorted(entries, key=key):
-        path = check_file(row)
-        checkpoint = torch.load(path, map_location="cpu", weights_only=True, mmap=True)
-        state = next(checkpoint[k] for k in ("model_state", "state", "weights") if k in checkpoint)
-        if previous != key(row):
-            previous = key(row)
-            model, inputs, shape = build(*previous)
-        model.load_state_dict(state, strict=True)
-        check_forward(model, inputs, shape)
-        del state, checkpoint
-    print(f"Loaded and tested {len(entries):,} checkpoints from the model directories.")
+        path = ROOT / row["path"]
+        component = row["module"]
+        folder = path.parents[4 if component == "CPFN" else 3]
+        key = (folder, component)
+        if key not in fixtures:
+            config = json.loads((folder / "src/config.json").read_text(encoding="utf8"))
+            model = component_model(component, config).eval()
+            fixtures[key] = model
+        model = fixtures[key]
+        if verify:
+            payload = torch.load(check_file(row), map_location="cpu", weights_only=True)
+            if not set(payload) <= {"weights", "scale", "center", "patients"}:
+                raise ValueError("Unexpected checkpoint fields")
+            model.load_state_dict(payload["weights"], strict=True)
+            if component in ("extension", "ITP", "PCTP"):
+                if not torch.isfinite(payload["center"]).all() or not (payload["scale"] > 0).all():
+                    raise ValueError(f"Invalid standardization in {path}")
+        elif key in tested:
+            continue
+        tested.add(key)
+        def x(*dims):
+            return torch.randn(2, *dims)
+        if component == "personal":
+            y, context = model(x(48,5), x(288,3), x(72,3), x())
+            assert context.shape == (2,66)
+        if component == "extension":
+            y = model(x(66), x(5,24), x(), x())
+        if component == "CPFN":
+            y = model(x(67), x(33), x(33), x())
+        if component == "ITP":
+            y = model(x(model[0].in_features))
+        if component == "PCTP":
+            size = model.readout[0].in_features - (8 if hasattr(model, "person") else 0)
+            y = model(x(size), torch.arange(2))
+        if len(y) != 2 or not torch.isfinite(y).all():
+            raise ValueError(f"Bad output for {path}")
+    print(f"Checked {len(fixtures)} component configurations.")
+    if verify:
+        last = torch.tensor([122., 145.])
+        for row in read("chapter_results.csv"):
+            name, horizon = row["arm"], int(row["horizon"])
+            model = Forecast("540", horizon, 42, name)
+            if sum(p.numel() for p in model.parameters()) != int(row["active"]):
+                raise ValueError(f"Parameter mismatch for {name}, {horizon}")
+            y = model(last, (x(48,5), x(288,3), x(72,3)), (x(67), x(33), x(33)), x(215))
+            if y.shape != last.shape or not torch.isfinite(y).all():
+                raise ValueError(f"Invalid system output for {name}")
+        print("Checked assembled forecasts and active parameter counts.")
 
 
 @torch.no_grad()
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--weights", action="store_true", help="Load and test all indexed .pt files")
+    parser.add_argument("--weights", action="store_true", help="Load and test every indexed checkpoint")
     args = parser.parse_args()
-    torch.manual_seed(42)
     torch.set_num_threads(1)
+    torch.manual_seed(42)
     entries = read_inventory()
     check_non_neural()
-    check_parameters(entries)
+    counts = {}
+    for row in entries:
+        if row["module"]:
+            continue
+        key = (row["experiment"], int(row["horizon_min"]))
+        if not args.weights and key in counts:
+            continue
+        model, inputs, shape = baseline_inputs(*key)
+        counts[key] = sum(p.numel() for p in model.parameters())
+        if args.weights:
+            payload = torch.load(check_file(row), map_location="cpu", weights_only=True, mmap=True)
+            state = next(payload[k] for k in ("model_state","state","weights") if k in payload)
+            model.load_state_dict(state, strict=True)
+            del state, payload
+        y = model.eval()(*inputs)
+        if tuple(y.shape) != shape or not torch.isfinite(y).all():
+            raise ValueError(f"Invalid baseline output {key}")
+    for row in read("network_parameters.csv"):
+        if row["network_parameters"] and not row["model"].startswith("MTAGF-Net"):
+            assert counts[row["model"], int(row["horizon_min"])] == int(row["network_parameters"])
+    check_main(entries, args.weights)
     if args.weights:
-        check_weights(entries)
+        print(f"Loaded and tested all {len(entries):,} checkpoints.")
 
 
 if __name__ == "__main__":

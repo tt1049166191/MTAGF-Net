@@ -1,0 +1,111 @@
+group,variant,description,files_per_seed,additional_files,path
+components,Only_L,MTAGF-Net-P,24,0,models/ablations/components/Only_L
+components,Only_C,CPFN,2,0,models/ablations/components/Only_C
+components,Only_M,ITP,12,0,models/ablations/components/Only_M
+components,Only_P,PCTP,1,0,models/ablations/components/Only_P
+components,No_MP,MTAGF-Net-P + CPFN,26,0,models/ablations/components/No_MP
+components,Only_LM,MTAGF-Net-P + ITP,36,0,models/ablations/components/Only_LM
+components,Only_LP,MTAGF-Net-P + PCTP,25,0,models/ablations/components/Only_LP
+components,Only_CM,CPFN + ITP,14,0,models/ablations/components/Only_CM
+components,Only_CP,CPFN + PCTP,3,0,models/ablations/components/Only_CP
+components,Only_MP,ITP + PCTP,13,0,models/ablations/components/Only_MP
+components,No_P,MTAGF-Net-P + CPFN + ITP,38,0,models/ablations/components/No_P
+components,No_M,MTAGF-Net-P + CPFN + PCTP,27,0,models/ablations/components/No_M
+components,No_CP,MTAGF-Net-P + ITP + PCTP,37,0,models/ablations/components/No_CP
+components,No_L,CPFN + ITP + PCTP,15,0,models/ablations/components/No_L
+encoder,L_none,MSC-ModernTCN + 0,39,72,models/ablations/encoder/L_none
+encoder,L_lstm4,LSTM + 4,39,72,models/ablations/encoder/L_lstm4
+encoder,L_lstm0,LSTM + 0,39,72,models/ablations/encoder/L_lstm0
+encoder,L_lag,Longest windows,39,72,models/ablations/encoder/L_lag
+encoder,L_clock,No clock,39,72,models/ablations/encoder/L_clock
+encoder,L_restore_I_G,Add I->G,39,72,models/ablations/encoder/L_restore_I_G
+encoder,L_restore_M_G,Add M->G,39,72,models/ablations/encoder/L_restore_M_G
+encoder,L_restore_both,Six identity paths,39,72,models/ablations/encoder/L_restore_both
+encoder,L_six_project,Six projections,39,72,models/ablations/encoder/L_six_project
+encoder,L_six_dynamic,Six gated projections,39,72,models/ablations/encoder/L_six_dynamic
+encoder,L_dynamic,Four gated identities,39,72,models/ablations/encoder/L_dynamic
+encoder,L_project_ref,Four projections,39,72,models/ablations/encoder/L_project_ref
+encoder,L_fixed_alpha,Fixed a_i=0.5,39,72,models/ablations/encoder/L_fixed_alpha
+encoder,L_no_self,No I/M skips,39,72,models/ablations/encoder/L_no_self
+encoder,L_bn,No batch norm.,39,72,models/ablations/encoder/L_bn
+encoder,L_token_lstm,LSTM fusion,39,72,models/ablations/encoder/L_token_lstm
+head,L_shallow,Nonlinear readout,39,72,models/ablations/head/L_shallow
+head,H_global,Global only,38,36,models/ablations/head/H_global
+head,H_local,No fused state,38,36,models/ablations/head/H_local
+head,H_last,Anchor at CGM,38,36,models/ablations/head/H_last
+head,H_end,Only 60-min target,38,36,models/ablations/head/H_end
+cpfn,CP_static,Static gates,39,6,models/ablations/cpfn/CP_static
+cpfn,CP_unit,Unit gates,39,6,models/ablations/cpfn/CP_unit
+cpfn,CP_none,No interaction,39,6,models/ablations/cpfn/CP_none
+cpfn,CP_shared,Shared gate,39,6,models/ablations/cpfn/CP_shared
+cpfn,CP_scalar,Scalar gates,39,6,models/ablations/cpfn/CP_scalar
+cpfn,CP_identity,Identity projections,39,6,models/ablations/cpfn/CP_identity
+cpfn,CP_concat,Residual MLP,39,6,models/ablations/cpfn/CP_concat
+cpfn,CP_attention,Self-attention,39,6,models/ablations/cpfn/CP_attention
+cpfn,CP_fixed_alpha,Fixed alpha=0.5,39,6,models/ablations/cpfn/CP_fixed_alpha
+cpfn,CP_no_self,No self skips,39,6,models/ablations/cpfn/CP_no_self
+cpfn,CP_temp1,tau=1,39,6,models/ablations/cpfn/CP_temp1
+cpfn,CP_temp4,tau=0.25,39,6,models/ablations/cpfn/CP_temp4
+cpfn,CP_linear,Linear readout,39,6,models/ablations/cpfn/CP_linear
+cpfn,CP_no_skip,No glucose skip,39,6,models/ablations/cpfn/CP_no_skip
+cpfn,CP_no_skip_cap,"Wider, no skip",39,6,models/ablations/cpfn/CP_no_skip_cap
+cpfn,Experts,Three experts,39,6,models/ablations/cpfn/Experts
+itp,M_141,141 features,39,36,models/ablations/itp/M_141
+itp,M_141_cap,"141, wider",39,36,models/ablations/itp/M_141_cap
+itp,M_pool,Pooled fitting,28,3,models/ablations/itp/M_pool
+itp,M_ends,Two outputs,39,36,models/ablations/itp/M_ends
+itp,M_mid0,lambda_m=0,39,36,models/ablations/itp/M_mid0
+itp,M_mid50,lambda_m=0.50,39,36,models/ablations/itp/M_mid50
+itp,M_mse,Squared error,39,36,models/ablations/itp/M_mse
+itp,M_mae,Absolute error,39,36,models/ablations/itp/M_mae
+pctp,P_141,141 + embedding,39,3,models/ablations/pctp/P_141
+pctp,P_141_cap,"141, wider",39,3,models/ablations/pctp/P_141_cap
+pctp,P_no_ID,No embedding,39,3,models/ablations/pctp/P_no_ID
+pctp,P_mean_ID,Mean embedding,39,0,models/ablations/pctp/P_mean_ID
+pctp,P_141_noID,"141, no embedding",39,3,models/ablations/pctp/P_141_noID
+pctp,P_ends,Two outputs,39,3,models/ablations/pctp/P_ends
+pctp,P_mid0,lambda_p=0,39,3,models/ablations/pctp/P_mid0
+pctp,P_mid10,lambda_p=0.10,39,3,models/ablations/pctp/P_mid10
+pctp,P_mid25,lambda_p=0.25,39,3,models/ablations/pctp/P_mid25
+pctp,P_mid100,lambda_p=1.00,39,3,models/ablations/pctp/P_mid100
+pctp,P_equal_steps,Equal step weights,39,3,models/ablations/pctp/P_equal_steps
+pctp,P_mse,Squared error,39,3,models/ablations/pctp/P_mse
+pctp,P_mae,Absolute error,39,3,models/ablations/pctp/P_mae
+cpfn,CP_drop_G_I,Remove G to I and refit,39,6,models/ablations/cpfn/CP_drop_G_I
+cpfn,CP_zero_G_I,Mask G to I at inference,39,0,models/ablations/cpfn/CP_zero_G_I
+encoder,L_drop_G_I,Remove G to I and refit,39,72,models/ablations/encoder/L_drop_G_I
+encoder,L_zero_G_I,Mask G to I at inference,39,0,models/ablations/encoder/L_zero_G_I
+cpfn,CP_drop_G_M,Remove G to M and refit,39,6,models/ablations/cpfn/CP_drop_G_M
+cpfn,CP_zero_G_M,Mask G to M at inference,39,0,models/ablations/cpfn/CP_zero_G_M
+encoder,L_drop_G_M,Remove G to M and refit,39,72,models/ablations/encoder/L_drop_G_M
+encoder,L_zero_G_M,Mask G to M at inference,39,0,models/ablations/encoder/L_zero_G_M
+cpfn,CP_drop_I_G,Remove I to G and refit,39,6,models/ablations/cpfn/CP_drop_I_G
+cpfn,CP_zero_I_G,Mask I to G at inference,39,0,models/ablations/cpfn/CP_zero_I_G
+cpfn,CP_drop_I_M,Remove I to M and refit,39,6,models/ablations/cpfn/CP_drop_I_M
+cpfn,CP_zero_I_M,Mask I to M at inference,39,0,models/ablations/cpfn/CP_zero_I_M
+encoder,L_drop_I_M,Remove I to M and refit,39,72,models/ablations/encoder/L_drop_I_M
+encoder,L_zero_I_M,Mask I to M at inference,39,0,models/ablations/encoder/L_zero_I_M
+cpfn,CP_drop_M_G,Remove M to G and refit,39,6,models/ablations/cpfn/CP_drop_M_G
+cpfn,CP_zero_M_G,Mask M to G at inference,39,0,models/ablations/cpfn/CP_zero_M_G
+cpfn,CP_drop_M_I,Remove M to I and refit,39,6,models/ablations/cpfn/CP_drop_M_I
+cpfn,CP_zero_M_I,Mask M to I at inference,39,0,models/ablations/cpfn/CP_zero_M_I
+encoder,L_drop_M_I,Remove M to I and refit,39,72,models/ablations/encoder/L_drop_M_I
+encoder,L_zero_M_I,Mask M to I at inference,39,0,models/ablations/encoder/L_zero_M_I
+cpfn,CP_zero_all,Mask all paths at inference,39,0,models/ablations/cpfn/CP_zero_all
+encoder,L_zero_all,Mask all paths at inference,39,0,models/ablations/encoder/L_zero_all
+cpfn,CP_one_all,Set gates to one at inference,39,0,models/ablations/cpfn/CP_one_all
+fusion,Old_inner,w = 0.50,39,0,models/ablations/fusion/Old_inner
+fusion,Old_outer,q = 0.35,39,0,models/ablations/fusion/Old_outer
+fusion,Old_both,w = 0.50 and q = 0.35,39,0,models/ablations/fusion/Old_both
+fusion,Share_M,Total trajectory share to ITP,38,0,models/ablations/fusion/Share_M
+fusion,Share_P,Total trajectory share to PCTP,27,0,models/ablations/fusion/Share_P
+transfer,Personal_CP,Fit CPFN individually,61,72,models/ablations/transfer/Personal_CP
+transfer,Hold_CP,Exclude target from CPFN,61,72,models/ablations/transfer/Hold_CP
+transfer,Hold_P,Exclude target from PCTP,50,36,models/ablations/transfer/Hold_P
+transfer,Hold_both,Exclude from both,72,0,models/ablations/transfer/Hold_both
+transfer,Hold_both_none,"Exclude from both, no CPFN interactions",72,72,models/ablations/transfer/Hold_both_none
+transfer,Hold_both_unit,"Exclude from both, unit CPFN gates",72,72,models/ablations/transfer/Hold_both_unit
+inputs,Inputs_G,Refit with glucose,39,117,models/ablations/inputs/Inputs_G
+inputs,Inputs_GI,Refit with glucose + insulin,39,117,models/ablations/inputs/Inputs_GI
+inputs,Inputs_GM,Refit with glucose + meals,39,117,models/ablations/inputs/Inputs_GM
+components,MP_ends,Supervise both trajectories at endpoints only,39,0,models/ablations/components/MP_ends

@@ -1,0 +1,24 @@
+{
+  "id": "Hold_both_unit",
+  "branches": [
+    "L_without_into_G",
+    "Hold_CP_unit",
+    "M2",
+    "Hold_P"
+  ],
+  "weights": {
+    "30": [
+      0.18771048852040123,
+      0.2815657327806019,
+      0.1307237786989969,
+      0.4
+    ],
+    "60": [
+      0.16557478840851625,
+      0.24836218261277437,
+      0.18606302897870938,
+      0.4
+    ]
+  },
+  "description": "Exclude from both, unit CPFN gates"
+}

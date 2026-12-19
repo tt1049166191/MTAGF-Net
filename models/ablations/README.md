@@ -1,25 +1,28 @@
-# 消融实验
+# MTAGF-Net ablations
 
-[数据索引](../../README.md#data-index) · [逐种子结果](../common/index/experiments.csv)
+Each [variant](variants.csv) has a configuration in `src/config.json` and a separate weights index for seeds 42, 43 and 44. An index lists the complete set of required files, including unchanged branches borrowed from [MTAGF-Net](../MTAGF-Net/) or a related variant. Paths are relative to the repository root. A count of zero new files means that existing weights are sufficient.
 
-表 5 和表 6 的改动按论文顺序排列。最后一项比较九档融合权重。
+| Paper location | Configurations | Additional files |
+|---|---:|---:|
+| [Table 6 · Branch combinations](components/) | 15 | 0 |
+| [Table 7 · Personal encoder and residual paths](encoder/) | 25 | 1,440 |
+| [Table 8 · Two-stage personal head](head/) | 5 | 216 |
+| [Table 9 · CPFN interaction, readout and directional masks](cpfn/) | 30 | 132 |
+| [Table 10 · Individual trajectory](itp/) | 8 | 255 |
+| [Table 11 · Patient-conditioned trajectory](pctp/) | 13 | 36 |
+| [Figure 10 and Table 12 · Fusion weights](fusion/) | 5 | 0 |
+| [Table 13 · Training population](transfer/) | 6 | 324 |
+| [Section 4.3 · Input channels](inputs/) | 3 | 351 |
 
-| 表 | 目录 | 改动 | 新增权重文件 |
-|---|---|---|---:|
-| 5 | [lstm_encoders](lstm_encoders/README.md) | 用三路 LSTM 替换编码器 | 72 |
-| 5 | [without_tc_mrg](without_tc_mrg/README.md) | 关闭个人预测的 TC-MRG，保留 CP-GEP 的门控 | 72 |
-| 5 | [without_cp_gep](without_cp_gep/README.md) | 移除 CP-GEP，保留个人预测作为基础预测 | 0 |
-| 5 | [without_mafc](without_mafc/README.md) | 移除 MAFC 校正 | 0 |
-| 5 | [without_pctm](without_pctm/README.md) | 移除 PCTM，直接输出校正后的点预测 | 0 |
-| 6 | [single_scale](single_scale/README.md) | 改用参数量相近的单尺度编码器 | 72 |
-| 6 | [without_clock](without_clock/README.md) | 去除日内时钟特征 | 72 |
-| 6 | [lstm_fusion](lstm_fusion/README.md) | 用 LSTM 替换融合 MLP | 72 |
-| 6 | [without_extra_history](without_extra_history/README.md) | 扩展头去除额外历史输入，仅适用 60 分钟 | 36 |
-| 6 | [patient_specific_cp_gep](patient_specific_cp_gep/README.md) | CP-GEP 改为按患者独立训练 | 72 |
-| 6 | [fixed_expert_weights](fixed_expert_weights/README.md) | 固定 CP-GEP 的专家混合权重 | 0 |
-| 6 | [without_local_trends](without_local_trends/README.md) | 去除 MAFC 三路候选的局部趋势特征 | 108 |
-| 6 | [shifted_residuals](shifted_residuals/README.md) | 保留近邻索引和距离，循环移位训练残差 200 次 | 0 |
-| 6 | [without_residual_memory](without_residual_memory/README.md) | 移除 MAFC 的残差记忆 | 0 |
-| 6 | [single_curve](single_curve/README.md) | 将 PCTM 的三条曲线改为单条曲线 | 3 |
-| 6 | [fixed_curve_weights](fixed_curve_weights/README.md) | 固定 PCTM 内部三条曲线的混合权重 | 0 |
-| 6 | [trajectory_weight_sweep](trajectory_weight_sweep/README.md) | 比较九档最终轨迹融合权重 | 0 |
+The 14 proper branch subsets plus the main model give all 15 combinations in Table 6. The components folder also contains the joint endpoint-supervision control. `Only_L` is MTAGF-Net-P. `Only_LM` adds ITP. They share the same personal branch. Codes L, C, M and P in experiment IDs denote the personal point predictor, CPFN, ITP and PCTP respectively.
+
+Use the [forecast example](../MTAGF-Net/README.md) with the variant ID as `name`, for example `Forecast("540", 60, 42, name="CP_drop_I_G")`. Use a full checkout or include all referenced directories. The four extension-only variants apply at 60 minutes. Files named `exclude_540.pt` are trained without participant 540. The personal predictors still use the participant’s own records.
+
+- `CP_drop_I_G` deletes the insulin-to-glucose path before refitting. `CP_zero_I_G` masks it in the fitted six-direction predictor. `CP_zero_all` blocks all six messages. The receiver states remain available.
+- `CP_unit` trains with unit gates. `CP_one_all` sets the gates to one at inference. Both retain projections. `CP_none` omits the entire interaction and refits.
+- `L_zero_*` rows use the matched CPU reference `L_fp32`. The personal encoder has four identity paths and no dynamic gates.
+- [Fusion sweep](fusion/weight_sweep.csv) reports differences from the reference in each period. Only fitted test weights are distributed. Validation-period checkpoints are excluded. Use `blend_weights` and the optional `coefficients` argument of the full forecast to vary weights without retraining.
+
+[Results by seed](../common/index/ablation_by_seed.csv) · [Parameters and paired intervals](../common/index/chapter_results.csv) · [Clinical outcomes](../common/index/clinical_summary.csv) · [Clinical comparisons](../common/index/clinical_paired.csv) · [Directional effects](../common/index/directional_effects.csv)
+
+The original multiple-comparison adjustment includes 341 contrasts per outcome. This repository indexes the configurations selected for the paper and related controls. The original adjustment has been retained.

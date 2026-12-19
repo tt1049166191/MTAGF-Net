@@ -1,0 +1,24 @@
+{
+  "id": "Only_L",
+  "branches": [
+    "L_without_into_G",
+    "CP_single",
+    "M2",
+    "P_mid50"
+  ],
+  "weights": {
+    "30": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "60": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "description": "MTAGF-Net-P"
+}

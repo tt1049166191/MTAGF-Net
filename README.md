@@ -1,8 +1,21 @@
 # MTAGF-Net
 
-MTAGF-Net (Memory- and Trajectory-Augmented Glucose Forecasting Network) predicts blood glucose **30 and 60 minutes ahead** from glucose readings, insulin delivery and meal records. It combines a personal forecast with one learned across patients, uses past prediction errors in similar situations to correct the result, and blends it with a glucose trajectory estimated for that patient.
+The Multiscale Trajectory-Augmented Glucose Forecasting Network predicts glucose 30 and 60 minutes ahead. It combines a personal point forecast (MTAGF-Net-P), a cross-patient point forecast (CPFN) and two trajectory estimates (ITP and PCTP). All four predictors use only historical information available at the forecast origin.
 
-[Model code](models/MTAGF-Net/README.md) · [13 baselines](models/baselines/README.md) · [Ablations](models/ablations/README.md) · [Requirements](requirements.txt)
+[Main model](models/MTAGF-Net/) · [110 ablation and control settings](models/ablations/) · [13 baselines](models/baselines/) · [Dependencies](requirements.txt)
+
+## Model results
+
+Patient-averaged test RMSE in mg/dL for each training seed.
+
+| Model | Horizon | Seed 42 | Seed 43 | Seed 44 | Mean |
+|---|---:|---:|---:|---:|---:|
+| MTAGF-Net | 30 min | 17.427 | 17.516 | 17.456 | 17.466 |
+| MTAGF-Net | 60 min | 29.184 | 29.369 | 29.317 | 29.290 |
+| MTAGF-Net-P | 30 min | 18.553 | 18.480 | 18.679 | 18.571 |
+| MTAGF-Net-P | 60 min | 30.977 | 30.910 | 31.113 | 31.000 |
+
+[All model comparisons](models/common/index/overall_summary.csv) · [By seed](models/common/index/overall_by_seed.csv) · [Clinical outcomes](models/common/index/clinical_summary.csv) · [Paper index](models/common/index/paper_map.csv)
 
 ## Data index
 
@@ -25,79 +38,46 @@ OhioT1DM 2020 provides a training file (`<participant>-ws-training.xml`) and a t
 
 </details>
 
-### Experiment results and weights
 
-- [Experiment list](models/common/index/experiments.csv) · [Paper tables and figures](models/common/index/paper_map.csv)
-- [Model comparison](models/common/index/overall_summary.csv) · [Results by seed](models/common/index/overall_by_seed.csv) · [Ablations](models/common/index/chapter_results.csv) · [Trajectory weight sweep](models/common/index/trajectory_weights.csv)
-- [Checkpoint inventory](models/common/index/weights.csv) · [File checksums](models/common/index/SHA256SUMS.txt)
+## Checkpoints
 
-<details>
-<summary>Results by paper table</summary>
+The [inventory](models/common/index/weights.csv) lists 3,663 distinct PyTorch files (7.36 GB). Checkpoints are available directly as .pt files. Each seed directory has an index with paths from the repository root. Shared files are stored once. The training seeds are 42, 43 and 44.
 
-| Tables | Files |
-|---|---|
-| 1–2 | [Model settings](models/MTAGF-Net/src/config.json) · [MAFC coefficients](models/MTAGF-Net/src/mafc_coefficients.json) |
-| 3–4 | [Parameter counts](models/common/index/network_parameters.csv) · [Paired comparisons](models/common/index/baseline_contrasts.csv) · [Sign tests](models/common/index/sign_tests.csv) |
-| 5–6 | [16 ablations and nine trajectory weights](models/ablations/README.md) |
-| 7 and Fig. 11 | [Errors by glucose range](models/common/index/range_summary.csv) · [Clarke zones](models/common/index/clarke_by_seed.csv) |
-| 8 | [Warnings](models/common/index/warning_by_seed.csv) · [Event counts](models/common/index/figure_events.csv) · [Paired differences](models/common/index/clinical_paired.csv) |
-| 9 | [TIR, LBGI and HBGI](models/common/index/risk_summary.csv) |
-
-Each participant contributes equally to each run. We report the mean and sample standard deviation across seeds 42, 43 and 44. We selected the trajectory weight of 0.35 on development data for 60 minutes and adopted it at 30 minutes after reviewing test results. This retrospective choice may affect the 30-minute estimate.
-
-</details>
-
-<details>
-<summary>Checkpoint directories and verification</summary>
-
-The repository contains 1,560 PyTorch checkpoints (6.68 GB). Each model stores its `.pt` files under `weights/seed_42/`, `weights/seed_43/` and `weights/seed_44/`. Each seed’s `index.csv` lists paths relative to the repository root, including any components shared with the full model. In the inventory, a blank participant or horizon means the component is shared across that dimension.
-
-| Group | Checkpoints | Location |
+| Group | Files | Location |
 |---|---:|---|
-| MTAGF-Net | 189 | [Main model weights](models/MTAGF-Net/weights/) |
-| Ablations | 579 | [Variant directories](models/ablations/) |
+| MTAGF-Net including MTAGF-Net-P | 117 | [Main weights](models/MTAGF-Net/weights/) |
+| Additional ablation weights | 2,754 | [Grouped variants](models/ablations/) |
 | Other neural baselines | 720 | [Baseline directories](models/baselines/) |
-| DRTF | 72 | [Seed 42](models/baselines/DRTF/weights/seed_42/) · [Seed 43](models/baselines/DRTF/weights/seed_43/) · [Seed 44](models/baselines/DRTF/weights/seed_44/) |
+| DRTF | 72 | [DRTF by seed and horizon](models/baselines/DRTF/weights/) |
 
-DRTF accounts for 5.96 GB. Each seed has a `30min/` and a `60min/` directory with 12 patient-specific checkpoints each. For example, `models/baselines/DRTF/weights/seed_42/30min/patient_540.pt` is ready to load directly.
+RBF-SVR requires local fitting because support vectors contain training features. Persistence has no weights. The release provides inference code for prepared features, aggregate results and fitted neural weights. It excludes source XML, individual forecast series, and the end-to-end training pipeline. Development included inspection of test results. The estimates are retrospective and require independent validation.
 
-To download only MTAGF-Net and the shared code and indexes, use a sparse checkout.
+To fetch only the main model and the indexes, run
 
 ```bash
-git clone --filter=blob:none --sparse https://github.com/tt1049166191/MTAGF-Net.git
+git clone --depth 1 --filter=blob:none --sparse https://github.com/tt1049166191/MTAGF-Net.git
 cd MTAGF-Net
 git sparse-checkout set models/MTAGF-Net models/common
 ```
 
-To add just the DRTF weights for seed 42 at 30 minutes, run `git sparse-checkout add models/baselines/DRTF/weights/seed_42/30min`. Run `git sparse-checkout disable` to download the remaining files.
+Add the ablation tree with `git sparse-checkout add models/ablations`. Use `git sparse-checkout disable` for all files at the current revision.
 
-RBF-SVR support vectors contain training features. Fit RBF-SVR locally once per participant and horizon, and rebuild the MAFC residual memory from authorized training records. Persistence requires no weights.
+## Setup and verification
 
-With a full checkout, verify file sizes and SHA-256 hashes from the repository root. After installing the dependencies below, use the second command to load every checkpoint on the CPU and test it on synthetic inputs.
+We used Python 3.10.19 and PyTorch 2.10.0 with CUDA 13.0. The following commands assume a full checkout. The first check uses only the Python standard library. Model checks use synthetic inputs on the CPU.
 
 ```bash
+python models/common/check_results.py
+python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu130
+python -m pip install -r requirements.txt
 python models/common/verify_weights.py
 python models/common/check_models.py --weights
 ```
 
-</details>
-
-## Setup and checks
-
-With Python 3.10, run `python models/common/check_results.py` to recompute the summaries for Tables 3, 5 and 6 using only the standard library.
-
-We used Python 3.10.19 and PyTorch 2.10.0 with CUDA 13.0. The following commands install the dependencies and test the model architectures with synthetic inputs.
-
-```bash
-python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu130
-python -m pip install -r requirements.txt
-python models/common/check_models.py
-```
-
-Both checks run on the CPU without OhioT1DM or pretrained weights. The architecture tests require the baseline source files. The full training pipeline from raw XML is not included.
+[File checksums](models/common/index/SHA256SUMS.txt) cover all tracked checkpoints. For an individual example, see the [forecast loader](models/MTAGF-Net/README.md).
 
 ## Citation and contact
 
-Hanlin Wang, Hong Lan, Yongwen Zhou and Chaofan Wang. *Multimodal Blood Glucose Forecasting with Memory-Augmented Correction and Patient-Conditioned Trajectory Mixing.*
+Hanlin Wang, Hong Lan, Yongwen Zhou and Chaofan Wang. *Multiscale blood glucose forecasting with personal and cross-patient point and trajectory predictors.*
 
-Commercial use of our original code or model weights requires prior permission. For questions and permission requests, contact [13625715886@163.com](mailto:13625715886@163.com). Third-party components retain their own licenses.
+Commercial use of our original code or model weights requires prior permission. Contact [13625715886@163.com](mailto:13625715886@163.com). Third-party components retain their own licenses.

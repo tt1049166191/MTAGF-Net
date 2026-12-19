@@ -1,6 +1,6 @@
 model,horizon_min,network_parameters
-MTAGF-Net,60,415394
-MTAGF-Net (personal only),60,205856
+MTAGF-Net,60,311637
+MTAGF-Net-P,60,191263
 LSTM,60,98049
 DRNN,60,5761
 TCN,60,90497

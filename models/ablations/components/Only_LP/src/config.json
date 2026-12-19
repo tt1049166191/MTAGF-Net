@@ -1,0 +1,24 @@
+{
+  "id": "Only_LP",
+  "branches": [
+    "L_without_into_G",
+    "CP_single",
+    "M2",
+    "P_mid50"
+  ],
+  "weights": {
+    "30": [
+      0.6,
+      0.0,
+      0.0,
+      0.4
+    ],
+    "60": [
+      0.6,
+      0.0,
+      0.0,
+      0.4
+    ]
+  },
+  "description": "MTAGF-Net-P + PCTP"
+}

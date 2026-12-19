@@ -1,0 +1,4 @@
+experiment,seed,module,patient,horizon_min,path,bytes,sha256
+MTAGF-Net,44,CPFN,,30,models/MTAGF-Net/weights/seed_44/CPFN/30min/model.pt,292166,5a9c2695aa8d962a42b1bd828a1b6e49bd369c86ce6f40c1768f74d949573f13
+MTAGF-Net,44,CPFN,,60,models/MTAGF-Net/weights/seed_44/CPFN/60min/model.pt,292166,b3ec971553274067b5d73532a3e123b95482cd11733dfd2f580dacd8f727ebb8
+MTAGF-Net,44,PCTP,,,models/MTAGF-Net/weights/seed_44/PCTP/model.pt,112427,4f0931e92bb3c02a5ded5108d0cedc79978974e8e01ad0133ae497efc296a4f7

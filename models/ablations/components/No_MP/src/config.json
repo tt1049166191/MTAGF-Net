@@ -1,0 +1,24 @@
+{
+  "id": "No_MP",
+  "branches": [
+    "L_without_into_G",
+    "CP_single",
+    "off",
+    "off"
+  ],
+  "weights": {
+    "30": [
+      0.4,
+      0.6,
+      0.0,
+      0.0
+    ],
+    "60": [
+      0.4,
+      0.6,
+      0.0,
+      0.0
+    ]
+  },
+  "description": "MTAGF-Net-P + CPFN"
+}

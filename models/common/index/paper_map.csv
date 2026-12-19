@@ -1,23 +1,16 @@
-kind,number,label,files,scope
-figure,1,fig:system_schematic,,architecture illustration in manuscript
-figure,2,fig:msc_moderntcn,,architecture illustration in manuscript
-figure,3,fig:tc_mrg,,architecture illustration in manuscript
-figure,4,fig:prediction_network,,architecture illustration in manuscript
-table,1,tab:features,README.md,protocol overview
-figure,5,fig:cp_gep,,architecture illustration in manuscript
-figure,6,fig:mafc,,architecture illustration in manuscript
-figure,7,fig:pctm,,architecture illustration in manuscript
-table,2,tab:architecture,models/MTAGF-Net/src/config.json,protocol overview
-figure,8,fig:acdl,,architecture illustration in manuscript
-table,3,tab:main,models/common/index/overall_summary.csv,aggregate results
-figure,9,fig:patient_rmse,,requires local patient-level evaluation
-table,4,tab:patients,,requires local patient-level evaluation
-figure,10,fig:patient_575,,requires local patient-level evaluation
-table,5,tab:single,models/common/index/chapter_results.csv,aggregate results
-table,6,tab:internal,models/common/index/chapter_results.csv|models/common/index/trajectory_weights.csv,aggregate results
-table,7,tab:ranges,models/common/index/range_summary.csv,aggregate results
-figure,11,fig:clarke,models/common/index/clarke_by_seed.csv|models/common/index/clinical_paired.csv,"summary only, grid requires local predictions"
-table,8,tab:alarms,models/common/index/warning_by_seed.csv|models/common/index/clinical_paired.csv,aggregate results
-figure,12,fig:events,models/common/index/figure_events.csv,aggregate results
-table,9,tab:risk,models/common/index/risk_summary.csv,aggregate results
-figure,13,fig:risk_deviations,models/common/index/risk_summary.csv,aggregate results
+section,subject,path
+2-3,Model and fusion settings,models/MTAGF-Net/src/config.json
+3,Neural model sizes,models/common/index/network_parameters.csv
+3,Per-seed results,models/common/index/overall_by_seed.csv
+4,Clarke zones,models/common/index/clarke_zones.csv
+5,Event detection and warning,models/common/index/warning_summary.csv
+4.3,Input channels,models/ablations/inputs
+6,Component combinations,models/ablations/components
+7,Personal encoder,models/ablations/encoder
+8,Two-stage head,models/ablations/head
+9,Cross-patient network,models/ablations/cpfn
+10,ITP,models/ablations/itp
+11,PCTP,models/ablations/pctp
+12 and Fig. 10,Fusion sensitivity,models/ablations/fusion/weight_sweep.csv
+13,Training population,models/ablations/transfer
+14,Clinical outcomes,models/common/index/clinical_summary.csv

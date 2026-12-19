@@ -1,0 +1,2 @@
+experiment,seed,module,patient,horizon_min,path,bytes,sha256
+MTAGF-Net,44,PCTP,,,models/MTAGF-Net/weights/seed_44/PCTP/model.pt,112427,4f0931e92bb3c02a5ded5108d0cedc79978974e8e01ad0133ae497efc296a4f7

@@ -2,7 +2,7 @@ import torch
 from torch import nn
 from torch.nn import functional as F
 
-STREAMS, FEATURES, Z = 5, 98, 98
+STREAMS, FEATURES, Z = 5, 66, 66
 
 
 def zero(in_features, out_features):
@@ -35,20 +35,25 @@ class Wide(nn.Module):
     def forward(self,z,x):return self.local(z,x)
 
 
-class StateOnlyHead(nn.Module):
-    """Use the same normalized state, H30 anchor and six supervised offsets."""
-    def __init__(self, name):
-        super().__init__()
-        assert name == "T00_wide_local"
-        self.readout = mlp(98, 91, 6)
-
-    def forward(self, z, history, current, short):
-        return short[:, None] + self.readout(z)
-
 class Extension(nn.Module):
-    def __init__(self):
+    """Stage two, inputs are the normalized context and five recent channels."""
+    def __init__(self, key="H_repeat"):
         super().__init__()
-        self.net = Wide()
+        self.key = key
+        if key == "H_global":
+            self.readout = mlp(66, 103, 6)
+        else:
+            self.head = nn.Module()
+            self.head.net = Wide()
+            if key == "H_local":
+                self.head.net.local.readout = mlp(42, 148, 6)
+            elif key == "H_end":
+                self.head.net.local.readout = mlp(106, 64, 1)
 
-    def forward(self, state, history, current, short):
-        return short[:, None] + self.net(state[:, :98], history)
+    def forward(self, z, history, last, short):
+        if self.key == "H_global":
+            return short[:, None] + self.readout(z)
+        if self.key == "H_local":
+            z = z[:, -2:]
+        anchor = last if self.key == "H_last" else short
+        return anchor[:, None] + self.head.net(z, history)

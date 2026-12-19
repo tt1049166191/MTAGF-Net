@@ -1,35 +1,53 @@
 # MTAGF-Net
 
-表 3 · 完整模型和仅个人预测共用个人网络及扩展头。仅个人预测省略 CP-GEP、MAFC 和 PCTM。
+MTAGF-Net-P (P for Personal) is the patient-specific encoder plus the two-stage prediction head. It uses only the target participant’s training history. The full model combines that prediction with CPFN, ITP and PCTP. Both names use the same underlying personal checkpoints.
 
-[实验配置](src/config.json) · [数据索引](../../README.md#data-index)
+## Model files
 
-## 模型代码
+| Module | Files per seed | Use |
+|---|---:|---|
+| [Personal encoder and readout](src/personal.py) | 12 | One per patient. Four identity paths into the two event channels, with two learned receiver coefficients. Outputs the 30-minute forecast and 66-value context. |
+| [Extension](src/extension.py) | 12 | One per patient. Combines the normalized context with 24 recent history bins for the 60-minute forecast. |
+| [CPFN](src/cpfn.py) | 2 | One per horizon. Six directional gates with a single readout. |
+| [ITP](src/trajectory.py) | 12 | Individual trajectories from 215 historical features. Intermediate loss weight 0.25. |
+| [PCTP](src/trajectory.py) | 1 | Pooled trajectories with an eight-value patient embedding. Intermediate loss weight 0.50. |
 
-| 模块 | 功能 |
-|---|---|
-| [个人预测](src/personal.py) | 输入标准化后的血糖、胰岛素和进餐历史及当前血糖，输出 30 分钟预测和可选的 98 维状态。 |
-| [扩展头](src/extension.py) | 结合个人预测状态与历史特征，预测后续六个时间点。 |
-| [CP-GEP](src/cp_gep.py) | 融合跨患者模型的三个专家预测。 |
-| [MAFC](src/mafc.py) | 使用候选预测与历史误差校正结果。[校准系数](src/mafc_coefficients.json)已提供，残差记忆库需用获准的训练数据在本地构建。 |
-| [PCTM](src/pctm.py) | 根据历史特征和参与者编号估计十二个时间点的轨迹。 |
-| [双时距输出](src/dual_output.py) | 在 mg/dL 尺度上，取轨迹第 6 和第 12 个时间点与校正结果融合。 |
+[Seed 42](weights/seed_42/index.csv) · [Seed 43](weights/seed_43/index.csv) · [Seed 44](weights/seed_44/index.csv) · [Fusion settings](src/config.json) · [ModernTCN license](src/MODERNTCN_LICENSE)
 
-各模块的输入形状及消融变体见[合成输入测试](../common/check_models.py)。个人预测编码器使用的 [ModernTCN 模块](src/moderntcn_block.py)保留[原许可](src/MODERNTCN_LICENSE)。
+At each horizon, the point estimates use shares 0.40 and 0.60. ITP then receives a share of 0.217873 at 30 minutes or 0.310105 at 60 minutes. PCTP receives 0.40 of the final prediction. The [configuration](src/config.json) gives all four coefficients at full precision. The active counts are 304,079 and 311,637 parameters, respectively.
 
-## 各种子的 RMSE（mg/dL）
+## Load a forecast
 
-| 设置 | 时距（分钟） | 42 | 43 | 44 | 均值 |
-|---|---:|---:|---:|---:|
-| MTAGF-Net | 30 | 17.587 | 17.653 | 17.685 | 17.642 |
-| MTAGF-Net | 60 | 29.542 | 29.480 | 29.534 | 29.518 |
-| MTAGF-Net (personal only) | 30 | 18.601 | 18.619 | 18.786 | 18.669 |
-| MTAGF-Net (personal only) | 60 | 31.028 | 31.128 | 31.215 | 31.123 |
+Run from the repository root. The example uses synthetic tensors. A batch must contain windows from one participant at one horizon.
 
-## 权重清单
+```python
+import sys
+import torch
 
-每份清单列出本实验所需模块及其相对路径。共用的模块沿用同一种子的主模型文件。
+sys.path.insert(0, "models/MTAGF-Net")
+from src.forecast import Forecast
 
-- [seed_42](weights/seed_42/) · [index.csv](weights/seed_42/index.csv) · 63 个文件
-- [seed_43](weights/seed_43/) · [index.csv](weights/seed_43/index.csv) · 63 个文件
-- [seed_44](weights/seed_44/) · [index.csv](weights/seed_44/index.csv) · 63 个文件
+model = Forecast(patient="540", horizon=60, seed=42)
+last = torch.tensor([125., 140.])
+history = (torch.zeros(2, 48, 5), torch.zeros(2, 288, 3), torch.zeros(2, 72, 3))
+cp = (torch.zeros(2, 67), torch.zeros(2, 33), torch.zeros(2, 33))
+trajectory = torch.zeros(2, 215)
+with torch.no_grad():
+    y = model(last, history, cp, trajectory)
+    personal = Forecast("540", 60, 42, "MTAGF-Net-P")(last, personal=history)
+```
+
+The inputs are the last observed glucose in mg/dL, the three normalized personal histories in glucose, insulin and meal order, the corresponding three CPFN feature arrays and the unstandardized trajectory features in the paper’s order. The loader applies the stored training means and scales for the extension and trajectories. It selects the correct target step, restores increments and combines the four predictions in mg/dL. A person-specific forecast cannot be loaded for an unseen identifier.
+
+For local replay of the main model, we used CPU float32 inputs in the original window order, `torch.set_num_threads(1)`, `torch.set_float32_matmul_precision("high")`, `torch.no_grad()` and `replay=True` on the forward call. This runs the personal encoder with CUDA mixed precision in batches of 1,024 and the extension on CUDA. The other branches run on CPU. The default CPU mode is suitable for loading and inspection. Floating point results can depend on hardware, precision and batch size. Personal inference masks use the CPU reference.
+
+## Test RMSE in mg/dL
+
+| Model | Horizon | Seed 42 | Seed 43 | Seed 44 | Mean |
+|---|---:|---:|---:|---:|---:|
+| MTAGF-Net | 30 min | 17.427 | 17.516 | 17.456 | 17.466 |
+| MTAGF-Net | 60 min | 29.184 | 29.369 | 29.317 | 29.290 |
+| MTAGF-Net-P | 30 min | 18.553 | 18.480 | 18.679 | 18.571 |
+| MTAGF-Net-P | 60 min | 30.977 | 30.910 | 31.113 | 31.000 |
+
+[Data access and checks](../../README.md#data-index) · [Ablations](../ablations/) · [Source code](src/forecast.py)

@@ -2,6 +2,7 @@
 import torch
 from torch import nn
 from .moderntcn_block import Block
+from .cpfn import PairGate
 
 
 class Encoder(nn.Module):
@@ -33,7 +34,7 @@ class MultiScale(nn.Module):
         super().__init__()
         single = variant == "single_scale"
         recurrent = variant == "lstm"
-        width = 52 if single else 28
+        width = 28
         self.lags = lags[-1:] if single else lags
         self.per = nn.ModuleList(Encoder(60 if recurrent else width, width, recurrent)
                                  for _ in self.lags)
@@ -57,64 +58,75 @@ class TokenLSTM(nn.Module):
 
 
 class PersonalCore(nn.Module):
-    channels = "GIM"
-
-    def __init__(self, variant):
+    def __init__(self, key, intervention):
         super().__init__()
-        self.variant = variant
-        self.bg = Encoder(93 if variant == "lstm" else 46, 32, variant == "lstm")
+        self.key = key
+        self.intervention = intervention
+        lstm = key in {"L_lstm4", "L_lstm0"}
+        variant = "lstm" if lstm else "single_scale" if key == "L_lag" else "full"
+        self.bg = Encoder(93 if lstm else 46, 32, lstm)
         self.ins = MultiScale([36, 72, 288], variant)
         self.meal = MultiScale([24, 48, 72], variant)
-        if variant != "gate":
-            for receiver in self.channels:
-                setattr(self, "alpha_" + receiver, nn.Parameter(torch.tensor(.5)))
-                for sender in self.channels:
-                    if sender != receiver:
-                        setattr(self, f"proj_{sender}2{receiver}", nn.Linear(32, 32))
-        self.bn = nn.BatchNorm1d(96)
+        # In the reference encoder glucose is a sender only.
+        incoming = "GIM" if key in {"L_identity", "L_repeat", "L_old_dynamic",
+                                    "L_drop_I_G", "L_drop_M_G"} else "IM"
+        if key in {"L_none", "L_lstm0"}:
+            incoming = ""
+        self.edges = []
+        for dst in incoming:
+            alpha = torch.tensor(.5)
+            if key == "L_fixed_alpha":
+                self.register_buffer("alpha_" + dst, alpha)
+            else:
+                setattr(self, "alpha_" + dst, nn.Parameter(alpha))
+            for src in "GIM":
+                if src == dst or key == f"L_drop_{src}_{dst}":
+                    continue
+                self.edges.append((src, dst))
+                if key in {"L_dynamic", "L_old_dynamic"}:
+                    setattr(self, f"g_{dst}{src}", PairGate(48))
+                proj = nn.Linear(32, 32) if key in {"L_repeat", "L_old_dynamic", "L_project4"} else nn.Identity()
+                setattr(self, f"proj_{src}2{dst}", proj)
+        self.bn = nn.Identity() if key == "L_bn" else nn.BatchNorm1d(96)
         self.to_token_g = nn.Linear(32, 32)
         self.to_token_i = nn.Linear(32, 32)
         self.to_token_m = nn.Linear(32, 32)
-        self.fusion_mlp = (TokenLSTM() if variant == "fusion" else
+        self.fusion_mlp = (TokenLSTM() if key == "L_token_lstm" else
                            nn.Sequential(nn.Linear(96, 96), nn.GELU(), nn.Linear(96, 64)))
-        self.head = nn.Sequential(nn.Linear(64, 64), nn.GELU(), nn.Dropout(.2),
-                                  nn.Linear(64, 32), nn.GELU(), nn.Dropout(.2), nn.Linear(32, 1))
+        self.head = (nn.Sequential(nn.Linear(64, 95), nn.GELU(), nn.Dropout(.2), nn.Linear(95, 1))
+                     if key == "L_shallow" else nn.Sequential(nn.Linear(64, 1)))
 
     def forward(self, g, i, m):
-        original = [self.bg(g), self.ins(i), self.meal(m)]
-        updated = list(original)
-        if self.variant != "gate":
-            for dst, receiver in enumerate(self.channels):
-                magnitude = getattr(self, "alpha_" + receiver).abs()
-                for src, sender in enumerate(self.channels):
-                    if sender != receiver:
-                        project = getattr(self, f"proj_{sender}2{receiver}")
-                        updated[dst] = updated[dst] + magnitude * project(original[src])
-        g, i, m = self.bn(torch.cat(updated, 1)).split(32, dim=1)
-        tokens = torch.cat((self.to_token_g(g), self.to_token_i(i), self.to_token_m(m)), dim=1)
-        fused = self.fusion_mlp(tokens)
-        hidden = self.head[:-1](fused)
-        return self.head[-1](hidden).squeeze(-1), fused, hidden
+        states = dict(G=self.bg(g), I=self.ins(i), M=self.meal(m))
+        out = states.copy()
+        if self.key == "L_no_self":
+            out.update(I=torch.zeros_like(states["I"]), M=torch.zeros_like(states["M"]))
+        for src, dst in self.edges:
+            if self.intervention in ("L_zero_all", f"L_zero_{src}_{dst}"):
+                continue
+            scale = getattr(self, "alpha_" + dst).abs()
+            gate = getattr(self, f"g_{dst}{src}", None)
+            if gate is not None:
+                scale = scale * gate(states[dst], states[src])
+            out[dst] = out[dst] + scale * getattr(self, f"proj_{src}2{dst}")(states[src])
+        g, i, m = self.bn(torch.cat([out[k] for k in "GIM"], 1)).split(32, 1)
+        z = self.fusion_mlp(torch.cat([self.to_token_g(g), self.to_token_i(i), self.to_token_m(m)], 1))
+        return self.head(z).squeeze(-1), z
 
 
 class Personal(nn.Module):
-    """Load a 30-minute checkpoint. The optional state feeds the extension head."""
-    def __init__(self, variant="full"):
+    """MTAGF-Net-P first stage. The 66-value context feeds the extension."""
+    def __init__(self, key="L_without_into_G", intervention=""):
         super().__init__()
-        if variant not in {"full", "lstm", "single_scale", "clock", "fusion", "gate"}:
-            raise ValueError(variant)
-        self.core = PersonalCore(variant)
+        self.core = PersonalCore(key, intervention)
         self.g_adapter = nn.Linear(5, 3)
 
-    def forward(self, g, i, m, last, return_state=False):
-        if self.core.variant == "clock":
+    def forward(self, g, i, m, last):
+        if self.core.key == "L_clock":
             g, i, m = g.clone(), i.clone(), m.clone()
             for stream in (g, i, m):
                 stream[..., 1:3] = 0.
-        delta, fused, hidden = self.core(self.g_adapter(g[:, -48:]), i, m)
-        short = last.float() + delta.float()
-        if not return_state:
-            return short
-        context = torch.cat((fused.float(), hidden.float(), (last[:, None]-130.) / 60.,
-                             (short[:, None]-last[:, None]) / 40.), dim=1)
-        return short, context
+        change, z = self.core(self.g_adapter(g[:, -48:]), i, m)
+        short = last.float() + change.float()
+        return short, torch.cat((z.float(), (last[:, None]-130.) / 60.,
+                                 (short[:, None]-last[:, None]) / 40.), 1)

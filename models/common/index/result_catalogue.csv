@@ -1,0 +1,105 @@
+experiment,arm,table_or_section,role,group,description,method,directory
+MTAGF-Net,Full,4,Proposed,main,Four predictors,Three seeds,models/MTAGF-Net
+MTAGF-Net-P,Only_L,4,Proposed,main,Personal point predictor,Three seeds,models/MTAGF-Net
+ACDL,ACDL,4,Baseline,baselines,ACDL,Three seeds,models/baselines/ACDL
+DRTF,DRTF,4,Baseline,baselines,DRTF,Three seeds,models/baselines/DRTF
+RBF-SVR,RBF-SVR,4,Baseline,baselines,RBF-SVR,Deterministic,models/baselines/RBF-SVR
+DRNN,DRNN,4,Baseline,baselines,DRNN,Three seeds,models/baselines/DRNN
+LSTM,LSTM,4,Baseline,baselines,LSTM,Three seeds,models/baselines/LSTM
+TCN,TCN,4,Baseline,baselines,TCN,Three seeds,models/baselines/TCN
+Patch Transformer,Patch Transformer,4,Baseline,baselines,PatchTST,Three seeds,models/baselines/PatchTransformer
+Persistence,Persistence,4,Baseline,baselines,Persistence,Deterministic,models/baselines/Persistence
+ModernTCN,ModernTCN,4,Baseline,baselines,ModernTCN,Three seeds,models/baselines/ModernTCN
+MTM,MTM,4,Baseline,baselines,MTM,Three seeds,models/baselines/MTM
+DuETT,DuETT,4,Baseline,baselines,DuETT,Three seeds,models/baselines/DuETT
+t-PatchGNN,t-PatchGNN,4,Baseline,baselines,t-PatchGNN,Three seeds,models/baselines/t-PatchGNN
+IMTS-Mixer,IMTS-Mixer,4,Baseline,baselines,IMTS-Mixer,Three seeds,models/baselines/IMTS-Mixer
+CP_attention,CP_attention,12,Ablation,cpfn,Self-attention,Three seeds,models/ablations/cpfn/CP_attention
+CP_concat,CP_concat,12,Ablation,cpfn,Residual MLP,Three seeds,models/ablations/cpfn/CP_concat
+CP_drop_G_I,CP_drop_G_I,12,Ablation,cpfn,Remove G to I and refit,Three seeds,models/ablations/cpfn/CP_drop_G_I
+CP_drop_G_M,CP_drop_G_M,12,Ablation,cpfn,Remove G to M and refit,Three seeds,models/ablations/cpfn/CP_drop_G_M
+CP_drop_I_G,CP_drop_I_G,12,Ablation,cpfn,Remove I to G and refit,Three seeds,models/ablations/cpfn/CP_drop_I_G
+CP_drop_I_M,CP_drop_I_M,12,Ablation,cpfn,Remove I to M and refit,Three seeds,models/ablations/cpfn/CP_drop_I_M
+CP_drop_M_G,CP_drop_M_G,12,Ablation,cpfn,Remove M to G and refit,Three seeds,models/ablations/cpfn/CP_drop_M_G
+CP_drop_M_I,CP_drop_M_I,12,Ablation,cpfn,Remove M to I and refit,Three seeds,models/ablations/cpfn/CP_drop_M_I
+CP_fixed_alpha,CP_fixed_alpha,12,Ablation,cpfn,Fixed alpha=0.5,Three seeds,models/ablations/cpfn/CP_fixed_alpha
+CP_identity,CP_identity,12,Ablation,cpfn,Identity projections,Three seeds,models/ablations/cpfn/CP_identity
+CP_linear,CP_linear,12,Ablation,cpfn,Linear readout,Three seeds,models/ablations/cpfn/CP_linear
+CP_no_self,CP_no_self,12,Ablation,cpfn,No self skips,Three seeds,models/ablations/cpfn/CP_no_self
+CP_no_skip,CP_no_skip,12,Ablation,cpfn,No glucose skip,Three seeds,models/ablations/cpfn/CP_no_skip
+CP_no_skip_cap,CP_no_skip_cap,12,Ablation,cpfn,"Wider, no skip",Three seeds,models/ablations/cpfn/CP_no_skip_cap
+CP_none,CP_none,12,Ablation,cpfn,No interaction,Three seeds,models/ablations/cpfn/CP_none
+CP_scalar,CP_scalar,12,Ablation,cpfn,Scalar gates,Three seeds,models/ablations/cpfn/CP_scalar
+CP_shared,CP_shared,12,Ablation,cpfn,Shared gate,Three seeds,models/ablations/cpfn/CP_shared
+CP_static,CP_static,12,Ablation,cpfn,Static gates,Three seeds,models/ablations/cpfn/CP_static
+CP_temp1,CP_temp1,12,Ablation,cpfn,tau=1,Three seeds,models/ablations/cpfn/CP_temp1
+CP_temp4,CP_temp4,12,Ablation,cpfn,tau=0.25,Three seeds,models/ablations/cpfn/CP_temp4
+CP_unit,CP_unit,12,Ablation,cpfn,Unit gates,Three seeds,models/ablations/cpfn/CP_unit
+CP_zero_G_I,CP_zero_G_I,12,Inference mask,cpfn,Mask G to I at inference,Three seeds,models/ablations/cpfn/CP_zero_G_I
+CP_zero_G_M,CP_zero_G_M,12,Inference mask,cpfn,Mask G to M at inference,Three seeds,models/ablations/cpfn/CP_zero_G_M
+CP_zero_I_G,CP_zero_I_G,12,Inference mask,cpfn,Mask I to G at inference,Three seeds,models/ablations/cpfn/CP_zero_I_G
+CP_zero_I_M,CP_zero_I_M,12,Inference mask,cpfn,Mask I to M at inference,Three seeds,models/ablations/cpfn/CP_zero_I_M
+CP_zero_M_G,CP_zero_M_G,12,Inference mask,cpfn,Mask M to G at inference,Three seeds,models/ablations/cpfn/CP_zero_M_G
+CP_zero_M_I,CP_zero_M_I,12,Inference mask,cpfn,Mask M to I at inference,Three seeds,models/ablations/cpfn/CP_zero_M_I
+CP_zero_all,CP_zero_all,12,Inference mask,cpfn,Mask all paths at inference,Three seeds,models/ablations/cpfn/CP_zero_all
+Hold_CP,Hold_CP,16,Transfer,transfer,Exclude target from CPFN,Three seeds,models/ablations/transfer/Hold_CP
+Hold_P,Hold_P,16,Transfer,transfer,Exclude target from PCTP,Three seeds,models/ablations/transfer/Hold_P
+Hold_both,Hold_both,16,Transfer,transfer,Exclude from both,Three seeds,models/ablations/transfer/Hold_both
+Inputs_G,Inputs_G,7,Ablation,inputs,Refit with glucose,Three seeds,models/ablations/inputs/Inputs_G
+Inputs_GI,Inputs_GI,7,Ablation,inputs,Refit with glucose + insulin,Three seeds,models/ablations/inputs/Inputs_GI
+Inputs_GM,Inputs_GM,7,Ablation,inputs,Refit with glucose + meals,Three seeds,models/ablations/inputs/Inputs_GM
+L_bn,L_bn,9,Ablation,encoder,No batch norm.,Three seeds,models/ablations/encoder/L_bn
+L_clock,L_clock,9,Ablation,encoder,No clock,Three seeds,models/ablations/encoder/L_clock
+L_fixed_alpha,L_fixed_alpha,9,Ablation,encoder,Fixed a_i=0.5,Three seeds,models/ablations/encoder/L_fixed_alpha
+L_lag,L_lag,9,Ablation,encoder,Longest windows,Three seeds,models/ablations/encoder/L_lag
+L_lstm0,L_lstm0,9,Ablation,encoder,LSTM without personal links,Three seeds,models/ablations/encoder/L_lstm0
+L_lstm4,L_lstm4,9,Ablation,encoder,LSTM with four personal links,Three seeds,models/ablations/encoder/L_lstm4
+L_no_self,L_no_self,9,Ablation,encoder,No I/M skips,Three seeds,models/ablations/encoder/L_no_self
+L_none,L_none,9,Ablation,encoder,MSC-ModernTCN without personal links,Three seeds,models/ablations/encoder/L_none
+L_token_lstm,L_token_lstm,9,Ablation,encoder,LSTM fusion,Three seeds,models/ablations/encoder/L_token_lstm
+M_141,M_141,13,Ablation,itp,141 features,Three seeds,models/ablations/itp/M_141
+M_141_cap,M_141_cap,13,Ablation,itp,"141, wider",Three seeds,models/ablations/itp/M_141_cap
+M_ends,M_ends,13,Ablation,itp,Two outputs,Three seeds,models/ablations/itp/M_ends
+M_mae,M_mae,13,Ablation,itp,Absolute error,Three seeds,models/ablations/itp/M_mae
+M_mid0,M_mid0,13,Ablation,itp,lambda_m=0,Three seeds,models/ablations/itp/M_mid0
+M_mid50,M_mid50,13,Ablation,itp,lambda_m=0.50,Three seeds,models/ablations/itp/M_mid50
+M_mse,M_mse,13,Ablation,itp,Squared error,Three seeds,models/ablations/itp/M_mse
+M_pool,M_pool,13,Ablation,itp,Pooled fitting,Three seeds,models/ablations/itp/M_pool
+No_CP,No_CP,8,Ablation,components,MTAGF-Net-P + ITP + PCTP,Three seeds,models/ablations/components/No_CP
+No_L,No_L,8,Ablation,components,CPFN + ITP + PCTP,Three seeds,models/ablations/components/No_L
+No_M,No_M,8,Ablation,components,MTAGF-Net-P + CPFN + PCTP,Three seeds,models/ablations/components/No_M
+No_MP,No_MP,8,Ablation,components,MTAGF-Net-P + CPFN,Three seeds,models/ablations/components/No_MP
+No_P,No_P,8,Ablation,components,MTAGF-Net-P + CPFN + ITP,Three seeds,models/ablations/components/No_P
+Only_C,Only_C,8,Ablation,components,CPFN,Three seeds,models/ablations/components/Only_C
+Only_CM,Only_CM,8,Ablation,components,CPFN + ITP,Three seeds,models/ablations/components/Only_CM
+Only_CP,Only_CP,8,Ablation,components,CPFN + PCTP,Three seeds,models/ablations/components/Only_CP
+Only_L,Only_L,8,Ablation,components,Personal point predictor (MTAGF-Net-P),Three seeds,models/ablations/components/Only_L
+Only_LM,Only_LM,8,Ablation,components,MTAGF-Net-P + ITP,Three seeds,models/ablations/components/Only_LM
+Only_LP,Only_LP,8,Ablation,components,MTAGF-Net-P + PCTP,Three seeds,models/ablations/components/Only_LP
+Only_M,Only_M,8,Ablation,components,ITP,Three seeds,models/ablations/components/Only_M
+Only_MP,Only_MP,8,Ablation,components,ITP + PCTP,Three seeds,models/ablations/components/Only_MP
+Only_P,Only_P,8,Ablation,components,PCTP,Three seeds,models/ablations/components/Only_P
+P_141,P_141,14,Ablation,pctp,141 + embedding,Three seeds,models/ablations/pctp/P_141
+P_141_cap,P_141_cap,14,Ablation,pctp,"141, wider",Three seeds,models/ablations/pctp/P_141_cap
+P_ends,P_ends,14,Ablation,pctp,Two outputs,Three seeds,models/ablations/pctp/P_ends
+P_equal_steps,P_equal_steps,14,Ablation,pctp,Equal step weights,Three seeds,models/ablations/pctp/P_equal_steps
+P_mae,P_mae,14,Ablation,pctp,Absolute error,Three seeds,models/ablations/pctp/P_mae
+P_mean_ID,P_mean_ID,14,Ablation,pctp,Mean embedding,Three seeds,models/ablations/pctp/P_mean_ID
+P_mid0,P_mid0,14,Ablation,pctp,lambda_p=0,Three seeds,models/ablations/pctp/P_mid0
+P_mid10,P_mid10,14,Ablation,pctp,lambda_p=0.10,Three seeds,models/ablations/pctp/P_mid10
+P_mid100,P_mid100,14,Ablation,pctp,lambda_p=1.00,Three seeds,models/ablations/pctp/P_mid100
+P_mid25,P_mid25,14,Ablation,pctp,lambda_p=0.25,Three seeds,models/ablations/pctp/P_mid25
+P_mse,P_mse,14,Ablation,pctp,Squared error,Three seeds,models/ablations/pctp/P_mse
+P_no_ID,P_no_ID,14,Ablation,pctp,No embedding,Three seeds,models/ablations/pctp/P_no_ID
+Personal_CP,Personal_CP,16,Transfer,transfer,Fit CPFN individually,Three seeds,models/ablations/transfer/Personal_CP
+H_end,H_end,11,Ablation,head,Only 60-min target,Three seeds,models/ablations/head/H_end
+H_global,H_global,11,Ablation,head,Global only,Three seeds,models/ablations/head/H_global
+H_last,H_last,11,Ablation,head,Anchor at CGM,Three seeds,models/ablations/head/H_last
+H_local,H_local,11,Ablation,head,No fused state,Three seeds,models/ablations/head/H_local
+L_restore_both,L_restore_both,10,Six-link reference,encoder,Six identity residual paths,Three seeds,models/ablations/encoder/L_restore_both
+L_six_minus_G_I,L_six_minus_G_I,10,Ablation,directions,Six personal residual paths minus G to I (refitted),Three seeds,models/ablations/directions/L_six_minus_G_I
+L_six_minus_G_M,L_six_minus_G_M,10,Ablation,directions,Six personal residual paths minus G to M (refitted),Three seeds,models/ablations/directions/L_six_minus_G_M
+L_restore_M_G,L_restore_M_G,10,Ablation,encoder,Six paths minus I to G,Three seeds,models/ablations/encoder/L_restore_M_G
+L_six_minus_I_M,L_six_minus_I_M,10,Ablation,directions,Six personal residual paths minus I to M (refitted),Three seeds,models/ablations/directions/L_six_minus_I_M
+L_restore_I_G,L_restore_I_G,10,Ablation,encoder,Six paths minus M to G,Three seeds,models/ablations/encoder/L_restore_I_G
+L_six_minus_M_I,L_six_minus_M_I,10,Ablation,directions,Six personal residual paths minus M to I (refitted),Three seeds,models/ablations/directions/L_six_minus_M_I

@@ -1,20 +1,10 @@
-# Figure 9 and Table 14 · Fusion weights
-
-Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
-
-| ID | Change | Files per seed | New files across seeds |
-|---|---|---:|---:|
-| [Old_inner](Old_inner/) | w = 0.50 | 39 | 0 |
-| [Old_outer](Old_outer/) | q = 0.35 | 39 | 0 |
-| [Old_both](Old_both/) | w = 0.50 and q = 0.35 | 39 | 0 |
-| [Share_M](Share_M/) | Total trajectory share to ITP | 38 | 0 |
-| [Share_P](Share_P/) | Total trajectory share to PCTP | 27 | 0 |
+# Figure 9 and Table 15 · Fusion weights
 
 [Validation and test sweep](weight_sweep.csv). Only the blending coefficients change.
 
 ## How the weights were obtained
 
-The released configuration uses the **final_architecture** rows in [recalibration.csv](recalibration.csv). The **development** rows document earlier weights for comparison. Both sets were evaluated on the same final-architecture predictions.
+The [calibration results](recalibration.csv) use the final architecture at both horizons.
 
 | Horizon | w | β | q | MTAGF-Net-P | CPFN | ITP | PCTP |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -34,4 +24,4 @@ From the repository root, run the following command with NumPy installed.
 python models/ablations/fusion/replay_calibration.py
 ~~~
 
-[Aggregate error cross-products](calibration_moments.json) reproduce the coefficient calculations without individual records. [Calibration and evaluation results](recalibration.csv) report mean RMSE in mg/dL over the 12 patients and three seeds. Both RMSE columns use the final architecture. The initial MSE column refers to the predictors used to estimate each set of weights. The script verifies the coefficients, including the four shares in the main configuration. Recomputing the matrices and validation scores from individual windows requires the corresponding calibration-stage predictors and licensed records. The released checkpoints are the full-training fits.
+[Aggregate error cross-products](calibration_moments.json) reproduce the coefficient calculations without individual records. [Calibration and evaluation results](recalibration.csv) report mean RMSE in mg/dL over the 12 patients and three seeds. The initial MSE column gives the minimum for the equal-weight point combination before the grid search. The script verifies the coefficients, including the four shares in the main configuration. Recomputing the matrices and validation scores from individual windows requires the corresponding calibration-stage predictors and licensed records. The released checkpoints are the full-training fits.

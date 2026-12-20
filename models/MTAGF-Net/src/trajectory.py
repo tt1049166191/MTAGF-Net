@@ -17,7 +17,7 @@ class PCTP(nn.Module):
     def __init__(self, key="P_mid50", patients=12):
         super().__init__()
         features = 141 if key.startswith("P_141") else 215
-        if key not in ("P_no_ID", "P_141_noID"):
+        if key != "P_no_ID":
             self.person = nn.Embedding(patients, 8)
             features += 8
         self.readout = readout(features, 123 if key == "P_141_cap" else 96, 2 if key == "P_ends" else 12)

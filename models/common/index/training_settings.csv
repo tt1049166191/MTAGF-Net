@@ -1,0 +1,7 @@
+branch,horizon,parameters,optimizer,batch,lr,lr_min,decay,clip,dropout,scheduler,min_epochs,max_epochs,training_runs
+Personal,30,183705,Adam,64,0.001,1e-05,0.0,5,0.1,cosine,1,28,36
+Extension,60,7558,Adam,64,0.001,1e-05,0.0,5,0.1,cosine,1,33,36
+ITP,30+60,25980,AdamW,384,0.002,0.0002,0.015,3,0.15,cosine,2,24,36
+CPFN,30,67550,AdamW,1152,0.001,1e-05,0.0001,5,0.1,cosine,18,21,3
+CPFN,60,67550,AdamW,1152,0.001,1e-05,0.0001,5,0.1,cosine,11,15,3
+PCTP,30+60,26844,AdamW,768,0.0016,0.00025,0.016,3,0.15,cosine,4,13,3

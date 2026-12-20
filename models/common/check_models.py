@@ -15,7 +15,7 @@ MODELS = Path(__file__).resolve().parents[1]
 INDEX = MODELS / "common" / "index"
 sys.path.insert(0, str(MODELS / "MTAGF-Net"))
 import json
-from src.forecast import Forecast, build as component_model, ROOT
+from src.forecast import Forecast, blend_weights, build as component_model, ROOT
 
 
 def read(name):
@@ -127,6 +127,9 @@ def main():
     torch.manual_seed(42)
     entries = read_inventory()
     check_non_neural()
+    config = json.loads((MODELS / "MTAGF-Net/src/config.json").read_text(encoding="utf8"))
+    for h in (30, 60):
+        np.testing.assert_allclose(blend_weights(h), config["weights"][str(h)], rtol=0, atol=1e-12)
     counts = {}
     for row in entries:
         if row["module"]:
@@ -149,7 +152,7 @@ def main():
             assert counts[row["model"], int(row["horizon_min"])] == int(row["network_parameters"])
     check_main(entries, args.weights)
     seen = set()
-    for r in read("table9_directions.csv"):
+    for r in read("table10_directions.csv"):
         name = r["experiment"]
         if name in seen:
             continue
@@ -159,7 +162,7 @@ def main():
         expected = {"G_I", "G_M", "I_G", "I_M", "M_G", "M_I"} - {r["omitted"]}
         assert actual == expected, (name, actual)
         assert sum(p.numel() for p in model.parameters()) == int(r["N60"])
-    print("Verified directed edges and parameter counts in all seven Table 9 configurations.")
+    print("Verified directed edges and parameter counts in all seven Table 10 configurations.")
     if args.weights:
         print(f"Loaded and tested all {len(entries):,} checkpoints.")
 

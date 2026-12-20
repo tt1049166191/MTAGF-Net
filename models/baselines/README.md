@@ -1,6 +1,6 @@
 # 横向对比
 
-[表 3 对比结果](../common/index/experiments.csv)
+[表 4 对比结果](../common/index/overall_summary.csv) · [逐种子与临床指标](../common/index/all_seeds.csv)
 
 | 模型 | 权重文件数 |
 |---|---:|

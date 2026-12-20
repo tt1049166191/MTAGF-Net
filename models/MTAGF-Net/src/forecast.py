@@ -17,7 +17,7 @@ MODELS = MAIN.parent
 
 
 def folder_for(name):
-    if name in ("Full", "MTAGF-Net", "MTAGF-Net-P", "L_fp32"):
+    if name in ("Full", "MTAGF-Net", "MTAGF-Net-P"):
         return MAIN
     with (MODELS / "ablations" / "variants.csv").open(encoding="utf8", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -30,7 +30,7 @@ def build(module, config):
     p, cp, m, t = config["branches"]
     change = config.get("intervention", "")
     if module == "personal":
-        return Personal(p, change)
+        return Personal(p)
     if module == "extension":
         return Extension(p if p.startswith("H_") else "H_repeat")
     if module == "CPFN":
@@ -62,8 +62,6 @@ class Forecast(nn.Module):
         super().__init__()
         folder = folder_for(name)
         cfg = json.loads((folder / "src/config.json").read_text(encoding="utf8"))
-        if name == "L_fp32":
-            cfg["intervention"] = "L_fp32"
         if str(horizon) not in cfg["weights"] or seed not in (42, 43, 44):
             raise ValueError("Unsupported horizon or training seed")
         self.horizon = horizon
@@ -116,8 +114,6 @@ class Forecast(nn.Module):
             if "M" not in self.modalities:
                 m = m.clone()
                 m[..., 0] = 0.
-            if replay and self.parts["personal"].core.intervention.startswith("L_"):
-                raise ValueError("Personal inference masks use the precision-matched CPU reference")
             if replay:
                 # Match the original stage-one batch size and mixed precision on CUDA.
                 if last.is_cuda or self.parts["personal"].training:
@@ -180,7 +176,8 @@ def blend_weights(horizon, w=.4, beta=None, q=.4):
     if horizon not in (30, 60):
         raise ValueError(horizon)
     if beta is None:
-        beta = {30: .21787296449832816, 60: .31010504829784896}[horizon]
+        params = json.loads((MAIN / "src/config.json").read_text(encoding="utf8"))["fusion"]
+        beta = params[f"beta_{horizon}"]
     if not all(0 <= v <= 1 for v in (w, beta, q)):
         raise ValueError("Weights must be between zero and one")
     return [(1-q)*(1-beta)*w, (1-q)*(1-beta)*(1-w), (1-q)*beta, q]

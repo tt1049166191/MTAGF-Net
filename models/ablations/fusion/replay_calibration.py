@@ -1,8 +1,6 @@
 """Reproduce the two-stage calibration of the three-stage fusion rule.
 
-The released model uses the final-architecture calibration. The earlier
-development result is included for comparison. Both calculations use aggregate
-error cross-products and leave the model files unchanged.
+The calculation uses aggregate error cross-products from the final architecture.
 """
 from itertools import combinations, product
 import csv
@@ -64,26 +62,25 @@ def main():
     cfg = json.loads(model.read_text(encoding="utf8"))
     with (HERE / "recalibration.csv").open(encoding="utf8", newline="") as f:
         records = list(csv.DictReader(f))
-    if len(records) != 4:
-        raise ValueError("Expected two calibration runs at each of two horizons")
-    for source in ("development", "final_architecture"):
-        matrices = {h: np.asarray(data[source][str(h)]) for h in HORIZONS}
-        w, q, fits = fit(matrices)
-        for h, (shares, beta, mse) in fits.items():
-            row, = [r for r in records if r["source"] == source and int(r["horizon_min"]) == h]
-            expected = [float(row[k]) for k in ("w", "q", "beta", "r", "mu", "nu", "initial_mse")]
-            np.testing.assert_allclose([w, q, beta, *shares, mse], expected, rtol=0, atol=1e-9)
-            if source == "final_architecture":
-                with (HERE.parents[1] / "common/index/overall_summary.csv").open(encoding="utf-8-sig", newline="") as summary:
-                    result, = [r for r in csv.DictReader(summary)
-                               if r["model"] == "MTAGF-Net" and int(r["horizon_min"]) == h]
-                np.testing.assert_allclose(float(result["rmse_mean"]), float(row["test_rmse"]), rtol=0, atol=1e-9)
-                params = cfg["fusion"]
-                np.testing.assert_allclose([w, q, beta], [params["w"], params["q"], params[f"beta_{h}"]],
-                                           atol=1e-10, rtol=0)
-                np.testing.assert_allclose(coefficients(w, beta, q), cfg["weights"][str(h)],
-                                           atol=1e-10, rtol=0)
-            print(f"{source} {h} min  w={w:.2f}  q={q:.2f}  beta={beta:.9f}")
+    source = "final_architecture"
+    if len(records) != len(HORIZONS):
+        raise ValueError("Expected one calibration per horizon")
+    matrices = {h: np.asarray(data[source][str(h)]) for h in HORIZONS}
+    w, q, fits = fit(matrices)
+    for h, (shares, beta, mse) in fits.items():
+        row, = [r for r in records if r["source"] == source and int(r["horizon_min"]) == h]
+        expected = [float(row[k]) for k in ("w", "q", "beta", "r", "mu", "nu", "initial_mse")]
+        np.testing.assert_allclose([w, q, beta, *shares, mse], expected, rtol=0, atol=1e-9)
+        with (HERE.parents[1] / "common/index/overall_summary.csv").open(encoding="utf-8-sig", newline="") as summary:
+            result, = [r for r in csv.DictReader(summary)
+                       if r["model"] == "MTAGF-Net" and int(r["horizon_min"]) == h]
+        np.testing.assert_allclose(float(result["rmse_mean"]), float(row["test_rmse"]), rtol=0, atol=1e-9)
+        params = cfg["fusion"]
+        np.testing.assert_allclose([w, q, beta], [params["w"], params["q"], params[f"beta_{h}"]],
+                                   atol=1e-10, rtol=0)
+        np.testing.assert_allclose(coefficients(w, beta, q), cfg["weights"][str(h)],
+                                   atol=1e-10, rtol=0)
+        print(f"{source} {h} min  w={w:.2f}  q={q:.2f}  beta={beta:.9f}")
 
 
 if __name__ == "__main__":

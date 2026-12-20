@@ -1,6 +1,6 @@
-# Section 4.3 · Input channels
+# Table 7 · Input channels
 
-Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
+Each variant includes `results.csv`, a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 
 | ID | Change | Files per seed | New files across seeds |
 |---|---|---:|---:|

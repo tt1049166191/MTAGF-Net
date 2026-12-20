@@ -13,7 +13,7 @@ def read_inventory():
     expected = {row["path"]: row["sha256"] for row in rows}
     with (INDEX / "SHA256SUMS.txt").open(encoding="utf8") as f:
         sums = [line.rstrip().split("  ", 1) for line in f]
-    if len(rows) != 3951 or len(expected) != len(rows) or len(sums) != len(rows):
+    if len(rows) != 3150 or len(expected) != len(rows) or len(sums) != len(rows):
         raise ValueError("Incomplete or duplicate checkpoint inventory")
     if {name: digest for digest, name in sums} != expected:
         raise ValueError("SHA256SUMS.txt does not match weights.csv")

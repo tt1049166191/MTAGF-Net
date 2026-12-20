@@ -2,6 +2,8 @@
 
 MTAGF-Net-P (P for Personal) is the patient-specific encoder plus the two-stage prediction head. It uses only the target participant’s training history. The full model combines that prediction with CPFN, ITP and PCTP. Both names use the same underlying personal checkpoints.
 
+[Results for both predictors](results.csv) include the per-run scores, means, sample SDs and patient summaries. The Table 8 configuration `Only_L` uses the same personal predictor as MTAGF-Net-P.
+
 ## Model files
 
 | Module | Files per seed | Use |
@@ -28,10 +30,10 @@ Install dependencies as described in the [root README](../../README.md). Run the
 python -m src.reproduce prepare --xml /private/ohio --cache /private/mask30 --include-test
 python -m src.reproduce evaluate --cache /private/mask30 --replay
 python -m src.reproduce evaluate --cache /private/mask30 --model MTAGF-Net-P --replay
-python -m src.reproduce evaluate --cache /private/mask30 --model table9 --replay
+python -m src.reproduce evaluate --cache /private/mask30 --model table10 --replay
 ```
 
-Table 9 needs the ablation directories too. Preparation checks the counts for each person and both horizons, including the [development splits](../common/index/mask30_splits.csv). Scaling parameters are estimated from training records. The testing history can include earlier training records. The evaluator prints aggregate RMSE in mg/dL, averaging patients equally within each seed, and compares it to the [reference scores](../common/index/experiments.csv). CUDA replay checks a tolerance of 0.0001 mg/dL. Omit `--replay` for CPU inference with different numerical precision.
+Table 10 needs the ablation directories too. Preparation checks the counts for each person and both horizons, including the [development splits](../common/index/mask30_splits.csv). Scaling parameters are estimated from training records. The testing history can include earlier training records. The evaluator prints aggregate RMSE in mg/dL, averaging patients equally within each seed, and compares it to the [reference scores](../common/index/experiments.csv). CUDA replay checks a tolerance of 0.0001 mg/dL. Omit `--replay` for CPU inference with different numerical precision.
 
 ### Refit the final MTAGF-Net
 

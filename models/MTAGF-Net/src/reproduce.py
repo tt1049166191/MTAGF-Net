@@ -89,7 +89,7 @@ def main():
             p.add_argument('--smoke', action='store_true', help='One batch per module, for testing only')
         else:
             p.add_argument('--replay', action='store_true')
-            p.add_argument('--model', choices=['MTAGF-Net', 'MTAGF-Net-P', 'table9'], default='MTAGF-Net')
+            p.add_argument('--model', choices=['MTAGF-Net', 'MTAGF-Net-P', 'table10', 'table9'], default='MTAGF-Net')
     a = parser.parse_args()
     for arg in ('cache', 'fitted', 'xml'):
         directory = getattr(a, arg, None)
@@ -107,8 +107,8 @@ def main():
         fit(a.cache, a.fitted, a.seeds, a.smoke, PEOPLE, table('training_schedule.csv'))
     else:
         check_counts(a.cache, True)
-        names = ([a.model] if a.model != 'table9' else
-                 list(dict.fromkeys(r['experiment'] for r in table('table9_directions.csv'))))
+        names = ([a.model] if a.model not in ('table10', 'table9') else
+                 list(dict.fromkeys(r['experiment'] for r in table('table10_directions.csv'))))
         evaluate(a.cache, names, a.seeds, a.replay, a.fitted)
 
 

@@ -75,10 +75,7 @@ class CPFN(nn.Module):
         self.proj = nn.ModuleList(nn.Identity() if mode == "identity" else nn.Linear(32, 32)
                                   for _ in self.edges)
         self.fuse = nn.Sequential(nn.LayerNorm(96), nn.Linear(96, 64), nn.GELU(), nn.Dropout(.10))
-        if mode == "experts":
-            self.readout = nn.Linear(64, 3)
-            self.router = nn.Sequential(nn.Linear(131, 32), nn.GELU(), nn.Linear(32, 3))
-        elif mode == "linear":
+        if mode == "linear":
             self.single = nn.Sequential(nn.Linear(131, 1))
         else:
             width = 68 if mode == "no_skip_cap" else 34
@@ -92,7 +89,7 @@ class CPFN(nn.Module):
             edge = f"{'GIM'[src]}_{'GIM'[dst]}"
             if self.intervention in ("CP_zero_all", "CP_zero_" + edge):
                 continue
-            if self.mode == "unit" or self.intervention == "CP_one_all":
+            if self.mode == "unit":
                 gate = 1.
             elif self.mode == "static":
                 gate = (.5 * self.gain[j]).sigmoid()
@@ -105,6 +102,4 @@ class CPFN(nn.Module):
         z = torch.cat(out, 1)
         z = self.fuse(self.alt(z) if hasattr(self, "alt") else z)
         features = z if self.mode.startswith("no_skip") else torch.cat([z, glucose], 1)
-        if self.mode == "experts":
-            return ((last[:, None] + self.readout(z)) * self.router(features).softmax(-1)).sum(1)
         return last + self.single(features)[:, 0]

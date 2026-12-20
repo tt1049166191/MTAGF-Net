@@ -1,6 +1,6 @@
-# Table 11 · CPFN interaction, readout and directional masks
+# Table 12 · CPFN interaction, readout and directional masks
 
-Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
+Each variant includes `results.csv`, a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 
 | ID | Change | Files per seed | New files across seeds |
 |---|---|---:|---:|
@@ -19,7 +19,6 @@ Each variant contains a configuration and three seed indexes. The indexes resolv
 | [CP_linear](CP_linear/) | Linear readout | 39 | 6 |
 | [CP_no_skip](CP_no_skip/) | No glucose skip | 39 | 6 |
 | [CP_no_skip_cap](CP_no_skip_cap/) | Wider, no skip | 39 | 6 |
-| [Experts](Experts/) | Three experts | 39 | 6 |
 | [CP_drop_G_I](CP_drop_G_I/) | Remove G to I and refit | 39 | 6 |
 | [CP_zero_G_I](CP_zero_G_I/) | Mask G to I at inference | 39 | 0 |
 | [CP_drop_G_M](CP_drop_G_M/) | Remove G to M and refit | 39 | 6 |
@@ -33,4 +32,3 @@ Each variant contains a configuration and three seed indexes. The indexes resolv
 | [CP_drop_M_I](CP_drop_M_I/) | Remove M to I and refit | 39 | 6 |
 | [CP_zero_M_I](CP_zero_M_I/) | Mask M to I at inference | 39 | 0 |
 | [CP_zero_all](CP_zero_all/) | Mask all paths at inference | 39 | 0 |
-| [CP_one_all](CP_one_all/) | Set gates to one at inference | 39 | 0 |

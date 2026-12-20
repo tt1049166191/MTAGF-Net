@@ -1,6 +1,6 @@
-# Table 7 · Branch combinations
+# Table 8 · Branch combinations
 
-Each variant contains a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
+Each variant includes `results.csv`, a configuration and three seed indexes. The indexes resolve all required files relative to the repository root, including shared weights.
 
 | ID | Change | Files per seed | New files across seeds |
 |---|---|---:|---:|
@@ -18,4 +18,3 @@ Each variant contains a configuration and three seed indexes. The indexes resolv
 | [No_M](No_M/) | MTAGF-Net-P + CPFN + PCTP | 27 | 0 |
 | [No_CP](No_CP/) | MTAGF-Net-P + ITP + PCTP | 37 | 0 |
 | [No_L](No_L/) | CPFN + ITP + PCTP | 15 | 0 |
-| [MP_ends](MP_ends/) | Supervise both trajectories at endpoints only | 39 | 0 |

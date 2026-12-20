@@ -2,9 +2,15 @@
 
 The Multiscale Trajectory-Augmented Glucose Forecasting Network predicts glucose 30 and 60 minutes ahead. It combines a personal point forecast (MTAGF-Net-P), a cross-patient point forecast (CPFN) and two trajectory estimates (ITP and PCTP). All four predictors use only historical information available at the forecast origin.
 
-[Main model](models/MTAGF-Net/) · [114 ablation and control settings](models/ablations/) · [13 baselines](models/baselines/) · [Dependencies](requirements.txt)
+[Main model](models/MTAGF-Net/) · [89 paper variants](models/ablations/) · [13 baselines](models/baselines/) · [Dependencies](requirements.txt)
 
-## Model results
+## Experimental results
+
+[Download the Excel workbook](https://github.com/tt1049166191/MTAGF-Net/raw/refs/heads/main/Experimental_Results.xlsx) or [browse the results guide](models/common/RESULTS.md). The workbook follows Tables 2 to 16. Its first sheet links to results by topic. Table 7 covers input channels, Table 10 covers the personal residual paths and Table 12 covers CPFN.
+
+Each model directory contains a `results.csv` file. The [catalogue](models/common/index/result_catalogue.csv) maps 104 experiment names to 103 directories. MTAGF-Net and MTAGF-Net-P share one directory. The 89 paper variants include 77 ablation comparisons. The [per-run table](models/common/index/all_seeds.csv) and [patient summaries](models/common/index/patient_seed_metrics.csv) cover the 30- and 60-minute horizons where applicable.
+
+## Main model
 
 Patient-averaged test RMSE in mg/dL for each training seed. The [fusion weights](models/ablations/fusion/#how-the-weights-were-obtained) were calibrated on the final architecture using only the designated windows in the official training files.
 
@@ -15,7 +21,7 @@ Patient-averaged test RMSE in mg/dL for each training seed. The [fusion weights]
 | MTAGF-Net-P | 30 min | 18.553 | 18.480 | 18.679 | 18.571 |
 | MTAGF-Net-P | 60 min | 30.977 | 30.910 | 31.113 | 31.000 |
 
-[All model comparisons](models/common/index/overall_summary.csv) · [By seed](models/common/index/overall_by_seed.csv) · [Clinical outcomes](models/common/index/clinical_summary.csv) · [Paper index](models/common/index/paper_map.csv)
+[Baseline comparison](models/common/index/overall_summary.csv) · [By seed](models/common/index/all_seeds.csv) · [Clinical outcomes](models/common/index/clinical_summary.csv) · [Paper index](models/common/index/paper_map.csv)
 
 ## Data index
 
@@ -41,16 +47,16 @@ OhioT1DM 2020 provides a training file (`<participant>-ws-training.xml`) and a t
 
 ## Checkpoints
 
-The [inventory](models/common/index/weights.csv) lists 3,951 distinct PyTorch files (7.48 GB). Checkpoints are available directly as .pt files. Each seed directory has an index with paths from the repository root. Shared files are stored once. The training seeds are 42, 43 and 44.
+The [inventory](models/common/index/weights.csv) lists 3,150 distinct PyTorch files (7.16 GB). Checkpoints are available directly as .pt files. Each seed directory has an index with paths from the repository root. Shared files are stored once. The training seeds are 42, 43 and 44.
 
 | Group | Files | Location |
 |---|---:|---|
 | MTAGF-Net including MTAGF-Net-P | 117 | [Main weights](models/MTAGF-Net/weights/) |
-| Additional ablation weights | 3,042 | [Grouped variants](models/ablations/) |
+| Additional ablation weights | 2,241 | [Grouped variants](models/ablations/) |
 | Other neural baselines | 720 | [Baseline directories](models/baselines/) |
 | DRTF | 72 | [DRTF by seed and horizon](models/baselines/DRTF/weights/) |
 
-RBF-SVR requires local fitting because support vectors contain training features. Persistence has no weights. The [reproduction guide](models/MTAGF-Net/README.md#reproduce-from-xml) covers XML preprocessing, refitting the final MTAGF-Net and evaluating released weights for the main model, MTAGF-Net-P and [Table 9](models/ablations/directions/). Source XML, private feature caches and individual forecast series are excluded. Development included inspection of test results. The estimates are retrospective and require independent validation.
+RBF-SVR requires local fitting because support vectors contain training features. Persistence has no weights. The [reproduction guide](models/MTAGF-Net/README.md#reproduce-from-xml) covers XML preprocessing, refitting the final MTAGF-Net and evaluating released weights for the main model, MTAGF-Net-P and [Table 10](models/ablations/directions/). Source XML, private feature caches and individual forecast series are excluded. Development included inspection of test results. The estimates are retrospective and require independent validation.
 
 To fetch only the main model and the indexes, run
 
@@ -64,10 +70,11 @@ Add the ablation tree with `git sparse-checkout add models/ablations`. Use `git 
 
 ## Setup and verification
 
-We used Python 3.10.19 and PyTorch 2.10.0 with CUDA 13.0. The following commands assume a full checkout. The first check uses only the Python standard library. Model checks use synthetic inputs on the CPU.
+We used Python 3.10.19 and PyTorch 2.10.0 with CUDA 13.0. The following commands assume a full checkout. The first two checks use only the Python standard library. Model checks use synthetic inputs on the CPU.
 
 ```bash
 python models/common/check_results.py
+python models/common/result_tables.py
 python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu130
 python -m pip install -r requirements.txt
 python models/common/verify_weights.py

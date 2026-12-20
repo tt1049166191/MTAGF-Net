@@ -1,21 +1,43 @@
 section,subject,path
 Sections 2 and 3,Model and fusion settings,models/MTAGF-Net/src/config.json
+Sections 2.6 and 3.2,Fusion calibration,models/ablations/fusion/recalibration.csv
 1,Historical features,models/MTAGF-Net/src/history.py
 2,Mask30 splits,models/common/index/mask30_splits.csv
-3,Training settings by component and seed,models/common/index/training_schedule.csv
-4,Neural model sizes,models/common/index/network_parameters.csv
-4,Per-seed results,models/common/index/overall_by_seed.csv
+2,Patient window counts,models/common/index/patient_windows.csv
+3,Hyperparameters,models/common/index/training_settings.csv
+3,Training schedule by predictor and seed,models/common/index/training_schedule.csv
+4,Baseline comparison,models/common/index/overall_summary.csv
+4,Network sizes,models/common/index/network_parameters.csv
+4,Paired contrasts,models/common/index/baseline_contrasts.csv
+4,Patient and seed results,models/common/index/patient_seed_metrics.csv
 5,Clarke zones,models/common/index/clarke_zones.csv
-6,Event detection and warning,models/common/index/warning_summary.csv
-4.3,Input channels,models/ablations/inputs
-7,Component combinations,models/ablations/components
-8,Personal encoder,models/ablations/encoder
-9,Six personal directions and individual deletions,models/common/index/table9_directions.csv
-10,Two-stage head,models/ablations/head
-11,Cross-patient network,models/ablations/cpfn
-12,ITP,models/ablations/itp
-13,PCTP,models/ablations/pctp
-2.6 and 3.2,Fusion coefficients calibrated on the final architecture,models/ablations/fusion/recalibration.csv
-14 and Fig. 9,Fusion sensitivity,models/ablations/fusion/weight_sweep.csv
-15,Training population,models/ablations/transfer
-16,Clinical outcomes,models/common/index/clinical_summary.csv
+5,Paired Clarke estimates,models/common/index/clarke_differences.csv
+5,Target counts and covered days,models/common/index/glucose_band_counts.csv
+6,Event detection and warnings,models/common/index/warning_summary.csv
+7,Input channels,models/ablations/inputs
+8,Component combinations,models/ablations/components
+9,Personal encoder,models/ablations/encoder
+10,Six personal directions,models/ablations/directions
+10,Six paths and single deletions,models/common/index/table10_directions.csv
+10,Paired differences against six paths,models/common/index/table10_paired.csv
+11,Two-stage head,models/ablations/head
+12,Cross-patient interactions,models/ablations/cpfn
+12,Inference masks,models/common/index/gate_masks.csv
+12,Gate distributions,models/common/index/gate_patient_seed.csv
+12,Features,models/common/index/gate_features.csv
+12,Event windows,models/common/index/gate_context.csv
+12,Event window coverage,models/common/index/gate_coverage.csv
+12,Event windows by patient,models/common/index/gate_strata_patient.csv
+12,Matched origins at both horizons,models/common/index/gate_matched_horizons.csv
+13,Individual trajectory predictor,models/ablations/itp
+14,Patient-conditioned trajectory predictor,models/ablations/pctp
+15,Fusion sensitivity,models/ablations/fusion
+15,Final predictor shares,models/common/index/blending.csv
+16,Training population,models/ablations/transfer
+15 and Fig. 9,Weight sensitivity,models/ablations/fusion/weight_sweep.csv
+All,Test scores,models/common/index/all_seeds.csv
+All,Summary,models/common/index/result_summary.csv
+All,Paired clinical statistics,models/common/index/clinical_paired.csv
+All,Validation scores,models/common/index/validation_by_seed.csv
+All,Validation scores by patient,models/common/index/validation_patient_seed.csv
+All,Experiments in the paper,models/common/index/result_catalogue.csv

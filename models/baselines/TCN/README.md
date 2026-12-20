@@ -1,8 +1,8 @@
 # TCN
 
-表 3 · 按患者、预测时距和基础种子分别拟合。
+表 4 · 按患者、预测时距和基础种子分别拟合。
 
-[实验配置](src/config.json) · [数据索引](../../../README.md#data-index)
+[全部结果](results.csv) · [实验配置](src/config.json) · [数据索引](../../../README.md#data-index)
 
 ## 各种子的 RMSE（mg/dL）
 

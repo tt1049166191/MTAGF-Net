@@ -15,7 +15,7 @@ Sections 2 and 3,Model and fusion settings,models/MTAGF-Net/src/config.json
 11,Cross-patient network,models/ablations/cpfn
 12,ITP,models/ablations/itp
 13,PCTP,models/ablations/pctp
-3.2 and 4.5,Fusion calibration and sensitivity to refitting,models/ablations/fusion/recalibration.csv
+2.6 and 3.2,Fusion coefficients calibrated on the final architecture,models/ablations/fusion/recalibration.csv
 14 and Fig. 9,Fusion sensitivity,models/ablations/fusion/weight_sweep.csv
 15,Training population,models/ablations/transfer
 16,Clinical outcomes,models/common/index/clinical_summary.csv

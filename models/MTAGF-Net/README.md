@@ -14,9 +14,9 @@ MTAGF-Net-P (P for Personal) is the patient-specific encoder plus the two-stage 
 
 [Seed 42](weights/seed_42/index.csv) · [Seed 43](weights/seed_43/index.csv) · [Seed 44](weights/seed_44/index.csv) · [Fusion settings](src/config.json) · [ModernTCN license](src/MODERNTCN_LICENSE)
 
-At each horizon, the point estimates use shares 0.40 and 0.60. ITP then receives a share of 0.217873 at 30 minutes or 0.310105 at 60 minutes. PCTP receives 0.40 of the final prediction. The [configuration](src/config.json) gives all four coefficients at full precision. The active counts are 304,079 and 311,637 parameters, respectively.
+The point forecast gives MTAGF-Net-P a weight of 0.40 and CPFN a weight of 0.60. At the second stage, ITP receives a weight of 0.165216 at 30 minutes and 0.262239 at 60 minutes. PCTP contributes 40% of the final forecast, leaving ITP with effective shares of 9.91% and 15.73%. The [configuration](src/config.json) stores all four coefficients at full precision. The active parameter counts are 304,079 and 311,637, respectively.
 
-The fusion weights were calibrated during development and retained in the final model. See the [calibration procedure](../ablations/fusion/README.md#how-the-weights-were-obtained) and [coefficient replay script](../ablations/fusion/replay_calibration.py) for the final-architecture sensitivity check.
+We calibrated the weights on the final architecture, then kept them fixed when refitting the predictors on the full official training files. The [calibration procedure](../ablations/fusion/README.md#how-the-weights-were-obtained) and [replay script](../ablations/fusion/replay_calibration.py) explain how to recover the coefficients.
 
 ## Reproduce from XML
 
@@ -75,8 +75,8 @@ For local replay of the main model, we used CPU float32 inputs in the original w
 
 | Model | Horizon | Seed 42 | Seed 43 | Seed 44 | Mean |
 |---|---:|---:|---:|---:|---:|
-| MTAGF-Net | 30 min | 17.427 | 17.516 | 17.456 | 17.466 |
-| MTAGF-Net | 60 min | 29.184 | 29.369 | 29.317 | 29.290 |
+| MTAGF-Net | 30 min | 17.430 | 17.516 | 17.457 | 17.467 |
+| MTAGF-Net | 60 min | 29.182 | 29.360 | 29.312 | 29.285 |
 | MTAGF-Net-P | 30 min | 18.553 | 18.480 | 18.679 | 18.571 |
 | MTAGF-Net-P | 60 min | 30.977 | 30.910 | 31.113 | 31.000 |
 

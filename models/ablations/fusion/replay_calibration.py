@@ -1,8 +1,8 @@
 """Reproduce the two-stage calibration of the three-stage fusion rule.
 
-Only aggregate error cross-products are required. The development coefficients
-remain fixed for the main model. The final-architecture refit is a sensitivity
-analysis and never changes model files.
+The released model uses the final-architecture calibration. The earlier
+development result is included for comparison. Both calculations use aggregate
+error cross-products and leave the model files unchanged.
 """
 from itertools import combinations, product
 import csv
@@ -73,7 +73,11 @@ def main():
             row, = [r for r in records if r["source"] == source and int(r["horizon_min"]) == h]
             expected = [float(row[k]) for k in ("w", "q", "beta", "r", "mu", "nu", "initial_mse")]
             np.testing.assert_allclose([w, q, beta, *shares, mse], expected, rtol=0, atol=1e-9)
-            if source == "development":
+            if source == "final_architecture":
+                with (HERE.parents[1] / "common/index/overall_summary.csv").open(encoding="utf-8-sig", newline="") as summary:
+                    result, = [r for r in csv.DictReader(summary)
+                               if r["model"] == "MTAGF-Net" and int(r["horizon_min"]) == h]
+                np.testing.assert_allclose(float(result["rmse_mean"]), float(row["test_rmse"]), rtol=0, atol=1e-9)
                 params = cfg["fusion"]
                 np.testing.assert_allclose([w, q, beta], [params["w"], params["q"], params[f"beta_{h}"]],
                                            atol=1e-10, rtol=0)

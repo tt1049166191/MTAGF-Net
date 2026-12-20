@@ -6,12 +6,12 @@ The Multiscale Trajectory-Augmented Glucose Forecasting Network predicts glucose
 
 ## Model results
 
-Patient-averaged test RMSE in mg/dL for each training seed.
+Patient-averaged test RMSE in mg/dL for each training seed. The [fusion weights](models/ablations/fusion/#how-the-weights-were-obtained) were calibrated on the final architecture using only the designated windows in the official training files.
 
 | Model | Horizon | Seed 42 | Seed 43 | Seed 44 | Mean |
 |---|---:|---:|---:|---:|---:|
-| MTAGF-Net | 30 min | 17.427 | 17.516 | 17.456 | 17.466 |
-| MTAGF-Net | 60 min | 29.184 | 29.369 | 29.317 | 29.290 |
+| MTAGF-Net | 30 min | 17.430 | 17.516 | 17.457 | 17.467 |
+| MTAGF-Net | 60 min | 29.182 | 29.360 | 29.312 | 29.285 |
 | MTAGF-Net-P | 30 min | 18.553 | 18.480 | 18.679 | 18.571 |
 | MTAGF-Net-P | 60 min | 30.977 | 30.910 | 31.113 | 31.000 |
 
@@ -72,6 +72,7 @@ python -m pip install torch==2.10.0 --index-url https://download.pytorch.org/whl
 python -m pip install -r requirements.txt
 python models/common/verify_weights.py
 python models/common/check_models.py --weights
+python models/ablations/fusion/replay_calibration.py
 ```
 
 [File checksums](models/common/index/SHA256SUMS.txt) cover all tracked checkpoints. For an individual example, see the [forecast loader](models/MTAGF-Net/README.md).

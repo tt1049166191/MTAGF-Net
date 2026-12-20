@@ -39,8 +39,8 @@ def make_table(rows):
 
 def collect():
     cat = read("result_catalogue")
-    assert len(cat) == len(set(m["experiment"] for m in cat)) == 104
-    assert Counter(r["role"] for r in cat)["Ablation"] == 77
+    assert len(cat) == len(set(m["experiment"] for m in cat)) == 103
+    assert Counter(r["role"] for r in cat)["Ablation"] == 76
     windows = {(r["patient"], r["horizon_min"]): int(r["test_windows"]) for r in read("patient_windows")}
     refs = {(r["experiment"], r["horizon_min"], r["seed"]): r for r in read("experiments")}
     patient = defaultdict(list)
@@ -49,7 +49,22 @@ def collect():
     scores = defaultdict(list)
     for r in read("all_seeds"):
         scores[r["experiment"], r["horizon_min"]].append(r)
-    assert len(patient) == 604 and len(scores) == 204 and len(refs) == 612
+    assert len(patient) == 598 and len(scores) == 202 and len(refs) == 606
+    best_rows = read("patient_rmse")
+    baselines = [m["experiment"] for m in cat if m["role"] == "Baseline"]
+    assert len(baselines) == 13 and len(best_rows) == len(windows) == 24
+    assert {(r["patient_id"], r["horizon_min"]) for r in best_rows} == set(windows)
+    individual = defaultdict(list)
+    for group in patient.values():
+        for r in group:
+            individual[r["experiment"], r["horizon_min"], r["patient_id"]].append(float(r["rmse_mg_dl"]))
+    for row in best_rows:
+        h, pid = row["horizon_min"], row["patient_id"]
+        best = min(baselines, key=lambda name: mean(individual[name, h, pid]))
+        assert row["best_baseline"] == best
+        for name, metric in ((best, "baseline"), ("MTAGF-Net-P", "personal"), ("MTAGF-Net", "full")):
+            check(mean(individual[name, h, pid]), row[metric + "_rmse_mg_dl"])
+        check(float(row["baseline_rmse_mg_dl"]) - float(row["full_rmse_mg_dl"]), row["reduction_mg_dl"])
     directories = defaultdict(list)
     summaries = []
     for item in cat:
@@ -98,7 +113,7 @@ def collect():
                     data.append(dict(header, statistic=name, **values))
             summaries.append(summary)
         data.extend(detail)
-    assert not patient and not scores and not refs and len(directories) == 103
+    assert not patient and not scores and not refs and len(directories) == 102
     for path, rows in directories.items():
         yield path / "results.csv", make_table(rows)
     stream = io.StringIO(newline="")
@@ -118,7 +133,7 @@ def main():
             file.write_text(text, encoding="utf-8", newline="")
         elif file.read_text(encoding="utf-8-sig") != text:
             raise ValueError(f"Unexpected file contents: {file.relative_to(ROOT)}")
-    print(f"Verified all 604 evaluation rows and 7,248 patient summaries for {len(files)-1} model directories.")
+    print(f"Verified all 598 evaluation rows and 7,176 patient summaries for {len(files)-1} model directories.")
 
 
 if __name__ == "__main__":

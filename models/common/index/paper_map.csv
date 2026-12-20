@@ -9,6 +9,7 @@ Sections 2.6 and 3.2,Fusion calibration,models/ablations/fusion/recalibration.cs
 4,Baseline comparison,models/common/index/overall_summary.csv
 4,Network sizes,models/common/index/network_parameters.csv
 4,Paired contrasts,models/common/index/baseline_contrasts.csv
+4,Patient RMSE and best baseline,models/common/index/patient_rmse.csv
 4,Patient and seed results,models/common/index/patient_seed_metrics.csv
 5,Clarke zones,models/common/index/clarke_zones.csv
 5,Paired Clarke estimates,models/common/index/clarke_differences.csv

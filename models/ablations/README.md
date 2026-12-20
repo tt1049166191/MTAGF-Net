@@ -1,6 +1,6 @@
 # MTAGF-Net ablations
 
-The [89 configurations](variants.csv) correspond to the paper. They cover 77 ablation comparisons, one six-path reference, seven CPFN inference masks and four training-population comparisons. The [experiment index](../common/index/experiments.csv) links each configuration to a table. See the [results guide](../common/RESULTS.md) for metric definitions.
+The [88 configurations](variants.csv) correspond to the paper. They cover 76 ablation comparisons, one six-path reference, seven CPFN inference masks and four training-population comparisons. The [experiment index](../common/index/experiments.csv) links each configuration to a table. See the [results guide](../common/RESULTS.md) for metric definitions.
 
 Each [variant](variants.csv) has a configuration in `src/config.json` and a separate weights index for seeds 42, 43 and 44. An index lists the complete set of required files, including unchanged branches borrowed from [MTAGF-Net](../MTAGF-Net/) or a related variant. Paths are relative to the repository root. A count of zero new files means that existing weights are sufficient.
 
@@ -12,7 +12,7 @@ Each [variant](variants.csv) has a configuration in `src/config.json` and a sepa
 | [Table 10 · Six personal directions and individual deletions](directions/) | 4 new, 3 reused | 288 |
 | [Table 11 · Two-stage personal head](head/) | 4 | 144 |
 | [Table 12 · CPFN interaction, readout and directional masks](cpfn/) | 28 | 126 |
-| [Table 13 · Individual trajectory](itp/) | 8 | 255 |
+| [Table 13 · Individual trajectory](itp/) | 7 | 219 |
 | [Table 14 · Patient-conditioned trajectory](pctp/) | 12 | 33 |
 | [Figure 9 and Table 15 · Fusion weights](fusion/) | Weight sweep | 0 |
 | [Table 16 · Training population](transfer/) | 4 | 180 |

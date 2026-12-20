@@ -10,5 +10,4 @@ Each variant includes `results.csv`, a configuration and three seed indexes. The
 | [M_ends](M_ends/) | Two outputs | 39 | 36 |
 | [M_mid0](M_mid0/) | lambda_m=0 | 39 | 36 |
 | [M_mid50](M_mid50/) | lambda_m=0.50 | 39 | 36 |
-| [M_mse](M_mse/) | Squared error | 39 | 36 |
 | [M_mae](M_mae/) | Absolute error | 39 | 36 |

@@ -8,16 +8,16 @@ Open the [Excel workbook](../../Experimental_Results.xlsx) and select a workshee
 |---|---|
 | How many targets qualified for each stage? | [Mask30 totals](index/mask30_splits.csv), [windows by patient](index/patient_windows.csv), [glucose bands and covered days](index/glucose_band_counts.csv) |
 | Which training settings and network sizes were used? | [Settings](index/training_settings.csv), [schedule by seed](index/training_schedule.csv), [parameter counts](index/network_parameters.csv) |
-| How did the models perform on the test records? | [All 204 experiment and horizon combinations](index/result_summary.csv), [604 evaluation rows](index/all_seeds.csv), [7,248 patient summaries](index/patient_seed_metrics.csv) |
-| Which validation scores are available? | [444 evaluation rows](index/validation_by_seed.csv), [5,328 patient summaries](index/validation_patient_seed.csv) |
-| How do the baselines compare? | [Table 4](index/overall_summary.csv), [paired RMSE differences](index/baseline_contrasts.csv), [baseline adaptations](../baselines/settings.md) |
+| How did the models perform on the test records? | [All 202 experiment and horizon combinations](index/result_summary.csv), [598 evaluation rows](index/all_seeds.csv), [7,176 patient summaries](index/patient_seed_metrics.csv) |
+| Which validation scores are available? | [438 evaluation rows](index/validation_by_seed.csv), [5,256 patient summaries](index/validation_patient_seed.csv) |
+| How do the baselines compare? | [Table 4](index/overall_summary.csv), [RMSE and best baseline by patient](index/patient_rmse.csv), [paired RMSE differences](index/baseline_contrasts.csv), [baseline adaptations](../baselines/settings.md) |
 | What are the clinical outcomes? | [Clarke zones](index/clarke_zones.csv), [zone differences](index/clarke_differences.csv), [warnings](index/warning_summary.csv), [clinical summaries](index/clinical_summary.csv), [paired comparisons](index/clinical_paired.csv) |
 | What changed in each ablation? | [Grouped configurations](../ablations/), [active branches and paired differences](index/chapter_results.csv), [six-path results](index/table10_directions.csv), [six-path contrasts](index/table10_paired.csv) |
 | How were the weights chosen? | [Calibration and replay](../ablations/fusion/), [predictor shares](index/blending.csv), [sensitivity sweep](../ablations/fusion/weight_sweep.csv) |
 
-The 104 experiment names map to 103 directories. MTAGF-Net and MTAGF-Net-P share a directory. In statistical files `Full` denotes MTAGF-Net and `Only_L` denotes MTAGF-Net-P. The same personal predictor appears under both its comparison and component names. `Patch Transformer` denotes the local PatchTST implementation. Counts of evaluation rows include reused predictions and inference controls.
+The 103 experiment names map to 102 directories. MTAGF-Net and MTAGF-Net-P share a directory. In statistical files `Full` denotes MTAGF-Net and `Only_L` denotes MTAGF-Net-P. The same personal predictor appears under both its comparison and component names. `Patch Transformer` denotes the local PatchTST implementation. Counts of evaluation rows include reused predictions and inference controls.
 
-The [89 variants](../ablations/variants.csv) cover 77 ablation comparisons, one six-path reference, seven CPFN inference masks and four training-population comparisons. `H_end`, `H_global`, `H_last` and `H_local` change only the 60-minute extension. Excluding a patient from a shared predictor still leaves that patient's training history available to the personal predictors.
+The [88 variants](../ablations/variants.csv) cover 76 ablation comparisons, one six-path reference, seven CPFN inference masks and four training-population comparisons. `H_end`, `H_global`, `H_last` and `H_local` change only the 60-minute extension. Excluding a patient from a shared predictor still leaves that patient's training history available to the personal predictors.
 
 ## Reading the scores
 
@@ -32,7 +32,7 @@ The [89 variants](../ablations/variants.csv) cover 77 ablation comparisons, one 
 
 A low or high event requires at least 15 minutes below 70 or above 180 mg/dL, respectively, with gaps no longer than 15 minutes. Detection uses events with matched targets. Advance warning uses the subset with a known onset and requires a warning before onset. We pool event counts across patients within each seed. Lead time is the mean of the seed-specific median times among successful warnings. U/day is the number of unmatched alarms divided by the total covered patient-days. An alarm groups positive predictions of the same type up to 15 minutes apart.
 
-The baseline contrast is model A minus model B. The Holm adjustment for MTAGF-Net versus ACDL covers both horizons. The wider clinical analysis retains the original adjustment over 341 comparisons per outcome. The six personal deletions at two horizons form a separate family of 12. Each analysis records its own reference and adjustment where applicable.
+In Table 4, the best baseline is the one with the lowest mean RMSE among the 13 baselines for the same patient and horizon. The reduction equals its RMSE minus that of MTAGF-Net, calculated before rounding. The baseline contrast is model A minus model B. The Holm adjustment for MTAGF-Net versus ACDL covers both horizons. The wider clinical analysis retains the original adjustment over 341 comparisons per outcome. The six personal deletions at two horizons form a separate family of 12. Each analysis records its own reference and adjustment where applicable.
 
 ## Directional paths and calibration
 
@@ -58,4 +58,4 @@ python models/common/check_results.py
 python models/common/result_tables.py
 ~~~
 
-To rebuild the 103 model tables and `result_summary.csv` from the published CSV inputs, run `python models/common/result_tables.py --write`. The workbook is a snapshot of the published results. The repository excludes source XML, time-stamped glucose values, feature caches and individual forecast sequences. See the [data access instructions](../../README.md#data-index) for the original records.
+To rebuild the 102 model tables and `result_summary.csv` from the published CSV inputs, run `python models/common/result_tables.py --write`. The workbook is a snapshot of the published results. The repository excludes source XML, time-stamped glucose values, feature caches and individual forecast sequences. See the [data access instructions](../../README.md#data-index) for the original records.

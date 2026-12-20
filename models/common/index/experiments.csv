@@ -236,9 +236,6 @@ table_or_section,experiment,horizon_min,seed,rmse_mg_dl,directory,seed_role
 13,M_mid50,30,42,17.430987181597686,models/ablations/itp/M_mid50,training_seed
 13,M_mid50,30,43,17.516230299718995,models/ablations/itp/M_mid50,training_seed
 13,M_mid50,30,44,17.456006517151227,models/ablations/itp/M_mid50,training_seed
-13,M_mse,30,42,17.430616694100646,models/ablations/itp/M_mse,training_seed
-13,M_mse,30,43,17.510082571053406,models/ablations/itp/M_mse,training_seed
-13,M_mse,30,44,17.45937477938075,models/ablations/itp/M_mse,training_seed
 13,M_pool,30,42,17.44079239436572,models/ablations/itp/M_pool,training_seed
 13,M_pool,30,43,17.50906914440524,models/ablations/itp/M_pool,training_seed
 13,M_pool,30,44,17.47690828072614,models/ablations/itp/M_pool,training_seed
@@ -482,9 +479,6 @@ table_or_section,experiment,horizon_min,seed,rmse_mg_dl,directory,seed_role
 13,M_mid50,60,42,29.1815237690281,models/ablations/itp/M_mid50,training_seed
 13,M_mid50,60,43,29.355442587739862,models/ablations/itp/M_mid50,training_seed
 13,M_mid50,60,44,29.30945086449226,models/ablations/itp/M_mid50,training_seed
-13,M_mse,60,42,29.184239239538424,models/ablations/itp/M_mse,training_seed
-13,M_mse,60,43,29.33205200486844,models/ablations/itp/M_mse,training_seed
-13,M_mse,60,44,29.309727801234754,models/ablations/itp/M_mse,training_seed
 13,M_pool,60,42,29.23347248179492,models/ablations/itp/M_pool,training_seed
 13,M_pool,60,43,29.371310713953815,models/ablations/itp/M_pool,training_seed
 13,M_pool,60,44,29.35021250382057,models/ablations/itp/M_pool,training_seed

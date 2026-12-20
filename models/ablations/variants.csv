@@ -50,7 +50,6 @@ itp,M_pool,Pooled fitting,28,3,models/ablations/itp/M_pool
 itp,M_ends,Two outputs,39,36,models/ablations/itp/M_ends
 itp,M_mid0,lambda_m=0,39,36,models/ablations/itp/M_mid0
 itp,M_mid50,lambda_m=0.50,39,36,models/ablations/itp/M_mid50
-itp,M_mse,Squared error,39,36,models/ablations/itp/M_mse
 itp,M_mae,Absolute error,39,36,models/ablations/itp/M_mae
 pctp,P_141,141 + embedding,39,3,models/ablations/pctp/P_141
 pctp,P_141_cap,"141, wider",39,3,models/ablations/pctp/P_141_cap

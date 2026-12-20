@@ -2,13 +2,13 @@
 
 The Multiscale Trajectory-Augmented Glucose Forecasting Network predicts glucose 30 and 60 minutes ahead. It combines a personal point forecast (MTAGF-Net-P), a cross-patient point forecast (CPFN) and two trajectory estimates (ITP and PCTP). All four predictors use only historical information available at the forecast origin.
 
-[Main model](models/MTAGF-Net/) · [89 paper variants](models/ablations/) · [13 baselines](models/baselines/) · [Dependencies](requirements.txt)
+[Main model](models/MTAGF-Net/) · [88 paper variants](models/ablations/) · [13 baselines](models/baselines/) · [Dependencies](requirements.txt)
 
 ## Experimental results
 
 [Download the Excel workbook](https://github.com/tt1049166191/MTAGF-Net/raw/refs/heads/main/Experimental_Results.xlsx) or [browse the results guide](models/common/RESULTS.md). The workbook follows Tables 2 to 16. Its first sheet links to results by topic. Table 7 covers input channels, Table 10 covers the personal residual paths and Table 12 covers CPFN.
 
-Each model directory contains a `results.csv` file. The [catalogue](models/common/index/result_catalogue.csv) maps 104 experiment names to 103 directories. MTAGF-Net and MTAGF-Net-P share one directory. The 89 paper variants include 77 ablation comparisons. The [per-run table](models/common/index/all_seeds.csv) and [patient summaries](models/common/index/patient_seed_metrics.csv) cover the 30- and 60-minute horizons where applicable.
+Each model directory contains a `results.csv` file. The [catalogue](models/common/index/result_catalogue.csv) maps 103 experiment names to 102 directories. MTAGF-Net and MTAGF-Net-P share one directory. The 88 paper variants include 76 ablation comparisons. The [per-run table](models/common/index/all_seeds.csv) and [patient summaries](models/common/index/patient_seed_metrics.csv) cover the 30- and 60-minute horizons where applicable.
 
 ## Main model
 
@@ -21,7 +21,7 @@ Patient-averaged test RMSE in mg/dL for each training seed. The [fusion weights]
 | MTAGF-Net-P | 30 min | 18.553 | 18.480 | 18.679 | 18.571 |
 | MTAGF-Net-P | 60 min | 30.977 | 30.910 | 31.113 | 31.000 |
 
-[Baseline comparison](models/common/index/overall_summary.csv) · [By seed](models/common/index/all_seeds.csv) · [Clinical outcomes](models/common/index/clinical_summary.csv) · [Paper index](models/common/index/paper_map.csv)
+[Baseline comparison](models/common/index/overall_summary.csv) · [RMSE by patient](models/common/index/patient_rmse.csv) · [By seed](models/common/index/all_seeds.csv) · [Clinical outcomes](models/common/index/clinical_summary.csv) · [Paper index](models/common/index/paper_map.csv)
 
 ## Data index
 
@@ -47,12 +47,12 @@ OhioT1DM 2020 provides a training file (`<participant>-ws-training.xml`) and a t
 
 ## Checkpoints
 
-The [inventory](models/common/index/weights.csv) lists 3,150 distinct PyTorch files (7.16 GB). Checkpoints are available directly as .pt files. Each seed directory has an index with paths from the repository root. Shared files are stored once. The training seeds are 42, 43 and 44.
+The [inventory](models/common/index/weights.csv) lists 3,114 distinct PyTorch files (7.16 GB). Checkpoints are available directly as .pt files. Each seed directory has an index with paths from the repository root. Shared files are stored once. The training seeds are 42, 43 and 44.
 
 | Group | Files | Location |
 |---|---:|---|
 | MTAGF-Net including MTAGF-Net-P | 117 | [Main weights](models/MTAGF-Net/weights/) |
-| Additional ablation weights | 2,241 | [Grouped variants](models/ablations/) |
+| Additional ablation weights | 2,205 | [Grouped variants](models/ablations/) |
 | Other neural baselines | 720 | [Baseline directories](models/baselines/) |
 | DRTF | 72 | [DRTF by seed and horizon](models/baselines/DRTF/weights/) |
 

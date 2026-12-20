@@ -63,7 +63,6 @@ M_ends,M_ends,13,Ablation,itp,Two outputs,Three seeds,models/ablations/itp/M_end
 M_mae,M_mae,13,Ablation,itp,Absolute error,Three seeds,models/ablations/itp/M_mae
 M_mid0,M_mid0,13,Ablation,itp,lambda_m=0,Three seeds,models/ablations/itp/M_mid0
 M_mid50,M_mid50,13,Ablation,itp,lambda_m=0.50,Three seeds,models/ablations/itp/M_mid50
-M_mse,M_mse,13,Ablation,itp,Squared error,Three seeds,models/ablations/itp/M_mse
 M_pool,M_pool,13,Ablation,itp,Pooled fitting,Three seeds,models/ablations/itp/M_pool
 No_CP,No_CP,8,Ablation,components,MTAGF-Net-P + ITP + PCTP,Three seeds,models/ablations/components/No_CP
 No_L,No_L,8,Ablation,components,CPFN + ITP + PCTP,Three seeds,models/ablations/components/No_L

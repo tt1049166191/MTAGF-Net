@@ -1,6 +1,6 @@
 {
   "experiment": "ModernTCN",
-  "table": 3,
+  "table": 4,
   "protocol": "Mask30",
   "seeds": [
     42,
